@@ -58,7 +58,7 @@ export function ProgramsExplorer({ programmes, events, today }: { programmes: Pr
     <>
       <section
         aria-label="Programme filters"
-        className="border-line sticky top-[72px] z-30 border-b bg-white/90 backdrop-blur-md md:top-20"
+        className="border-line border-b bg-white"
       >
         <div className="container-site flex flex-col gap-5 py-5 lg:flex-row lg:items-end lg:justify-between">
           <FilterChips label="Programme type" options={typeOptions} value={type} onChange={setType} />
@@ -80,7 +80,7 @@ export function ProgramsExplorer({ programmes, events, today }: { programmes: Pr
         </div>
       </section>
 
-      <section id="calendar" aria-labelledby="calendar-heading" className="bg-canvas scroll-mt-48 py-16 md:py-20">
+      <section id="calendar" aria-labelledby="calendar-heading" className="bg-canvas scroll-mt-28 py-16 md:py-20">
         <div className="container-site">
           <div className="flex items-end justify-between gap-4">
             <h2 id="calendar-heading" className="text-3xl">

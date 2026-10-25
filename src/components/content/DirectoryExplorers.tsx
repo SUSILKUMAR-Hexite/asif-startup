@@ -24,7 +24,7 @@ export function StartupsExplorer({ startups }: { startups: Startup[] }) {
 
   return (
     <>
-      <section aria-label="Startup filters" className="border-line sticky top-[72px] z-30 border-b bg-white/90 backdrop-blur-md md:top-20">
+      <section aria-label="Startup filters" className="border-line border-b bg-white">
         <div className="container-site flex flex-col gap-5 py-5 lg:flex-row lg:items-end lg:justify-between">
           <FilterChips label="Sector" options={withCounts(sectorOptions, startups, (s) => s.sector)} value={sector} onChange={setSector} />
           <FilterChips
@@ -77,7 +77,7 @@ export function MentorsExplorer({ mentors }: { mentors: Mentor[] }) {
 
   return (
     <>
-      <section aria-label="Mentor filters" className="border-line sticky top-[72px] z-30 border-b bg-white/90 backdrop-blur-md md:top-20">
+      <section aria-label="Mentor filters" className="border-line border-b bg-white">
         <div className="container-site py-5">
           <FilterChips
             label="Expertise"
