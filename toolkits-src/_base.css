@@ -1,0 +1,20 @@
+@page { size: A4; margin: 16mm 16mm 18mm; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", "Segoe UI", Arial, sans-serif; color: #0b1b3f; font-size: 10.5pt; line-height: 1.45; margin: 0; }
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid; border-image: linear-gradient(90deg,#7b2ff7,#e5307a,#ff8a00) 1; padding-bottom: 5mm; margin-bottom: 6mm; }
+header img { height: 13mm; }
+header .tag { font-size: 8.5pt; color: #66718d; text-align: right; }
+h1 { font-size: 22pt; margin: 0 0 2mm; letter-spacing: -0.02em; }
+.lead { color: #4a5675; margin: 0 0 6mm; font-size: 11pt; }
+h2 { font-size: 11pt; margin: 4.5mm 0 2mm; color: #c21d63; text-transform: uppercase; letter-spacing: 0.08em; }
+.box { border: 1px solid #d5dbe8; border-radius: 4mm; padding: 4mm 5mm; margin-bottom: 4mm; break-inside: avoid; }
+.box .q { font-weight: 600; margin-bottom: 1.5mm; }
+.box .hint { color: #66718d; font-size: 9pt; margin-bottom: 2mm; }
+.lines div { border-bottom: 1px dotted #b8c0d4; height: 7.5mm; }
+table { width: 100%; border-collapse: collapse; }
+td, th { border: 1px solid #d5dbe8; padding: 2mm 3mm; vertical-align: top; text-align: left; }
+th { background: #f0eaff; font-size: 9pt; }
+.check { width: 7mm; text-align: center; font-size: 13pt; color: #b8c0d4; }
+footer { margin-top: 5mm; padding-top: 3mm; border-top: 1px solid #e4e8f1; font-size: 8pt; color: #66718d; display: flex; justify-content: space-between; }
+.page-break { break-before: page; }
+.compact td { padding: 1.3mm 3mm; }

@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  --color-navy: #0b1b3f;
+  --color-navy-800: #13285a;
+  --color-navy-700: #1e3570;
+  --color-ink: #0b1b3f;
+  --color-body: #4a5675;
+  --color-muted: #66718d;
+  --color-line: #e4e8f1;
+  --color-canvas: #f7f8fc;
+
+  --color-purple: #7b2ff7;
+  --color-magenta: #e5307a;
+  --color-orange: #ff8a00;
+  /* Deeper stops used where gradient sits behind or forms small text (AA contrast) */
+  --color-purple-deep: #6420d6;
+  --color-magenta-deep: #c21d63;
+  --color-orange-deep: #b45300;
+
+  --color-tint-blue: #eaf1ff;
+  --color-tint-peach: #fff0e3;
+  --color-tint-mint: #e3f7ee;
+  --color-tint-lavender: #f0eaff;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-script: var(--font-caveat), cursive;
+
+  --radius-card: 1.125rem;
+  --radius-card-lg: 1.25rem;
+
+  --shadow-card: 0 1px 2px rgb(11 27 63 / 0.04), 0 8px 24px -12px rgb(11 27 63 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(11 27 63 / 0.05), 0 22px 40px -18px rgb(11 27 63 / 0.25);
+  --shadow-glow: 0 10px 30px -10px rgb(229 48 122 / 0.45);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 0.7s var(--ease-out-soft) both;
+
+  --animate-spin-slow: rotate-360 22s linear infinite;
+  --animate-gradient-x: gradient-x 6s ease-in-out infinite alternate;
+
+
+  --animate-kenburns: kenburns 7s ease-out both;
+  --animate-reveal-up: reveal-up 0.9s var(--ease-out-soft) both;
+  --animate-progress: progress 6s linear both;
+
+  @keyframes kenburns {
+    from {
+      transform: scale(1.14);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes reveal-up {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes rotate-360 {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes gradient-x {
+    from {
+      background-position: 0% 50%;
+    }
+    to {
+      background-position: 100% 50%;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0.2;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: #ffffff;
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: rgb(123 47 247 / 0.18);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-purple);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility bg-brand {
+  background-image: linear-gradient(100deg, var(--color-purple) 0%, var(--color-magenta) 55%, var(--color-orange) 100%);
+}
+/* Button-safe gradient: deeper stops keep white label text ≥ 4.5:1 */
+@utility bg-brand-button {
+  background-image: linear-gradient(100deg, var(--color-purple-deep) 0%, var(--color-magenta-deep) 55%, #d65f00 100%);
+}
+@utility text-brand {
+  background-image: linear-gradient(100deg, var(--color-purple) 0%, var(--color-magenta) 55%, var(--color-orange) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Small text variant (section labels) – AA-safe deep stops */
+@utility text-brand-deep {
+  background-image: linear-gradient(100deg, var(--color-purple-deep) 0%, var(--color-magenta-deep) 55%, var(--color-orange-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility container-site {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+@utility section-y {
+  padding-block: 4.5rem;
+  @media (width >= 48rem) {
+    padding-block: 6rem;
+  }
+}
+@utility dot-grid {
+  background-image: radial-gradient(rgb(11 27 63 / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Gradient stroke for line icons (defined once in the root layout <svg>) */
+.icon-gradient {
+  stroke: url(#asif-icon-gradient);
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

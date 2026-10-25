@@ -1,0 +1,146 @@
+// ASIF form submissions.
+// Local development uses SQLite. For production, change `provider` to
+// "postgresql", set DATABASE_URL to a managed Postgres instance and run
+// `npx prisma migrate deploy` (see README).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// status: new | reviewing | shortlisted | accepted | declined | archived
+
+model IdeaSubmission {
+  id           String   @id @default(cuid())
+  reference    String   @unique
+  status       String   @default("new")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  name         String
+  email        String
+  mobile       String
+  institution  String
+  ideaTitle    String
+  problem      String
+  solution     String
+  stage        String
+  teamSize     String
+  sector       String
+  pitchDeckKey String?
+  pitchDeckName String?
+  consentAt    DateTime
+  ipHash       String?
+  notes        String?
+
+  @@index([status, createdAt])
+}
+
+model IncubationApplication {
+  id             String   @id @default(cuid())
+  reference      String   @unique
+  status         String   @default("new")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  startupName    String
+  website        String?
+  sector         String
+  location       String
+  description    String
+  registration   String
+  founderName    String
+  founderEmail   String
+  founderMobile  String
+  founderRole    String
+  institution    String?
+  coFounders     String?
+  teamSize       String
+  stage          String
+  revenueStatus  String
+  traction       String
+  supportNeeded  String // comma-separated list
+  supportDetails String?
+  pitchDeckKey   String
+  pitchDeckName  String
+  consentAt      DateTime
+  ipHash         String?
+  notes          String?
+
+  @@index([status, createdAt])
+}
+
+model MentorApplication {
+  id                String   @id @default(cuid())
+  reference         String   @unique
+  status            String   @default("new")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  name              String
+  email             String
+  mobile            String?
+  organisation      String
+  designation       String
+  expertise         String // comma-separated list
+  experience        String
+  experienceSummary String
+  linkedin          String
+  availability      String
+  consentAt         DateTime
+  ipHash            String?
+  notes             String?
+
+  @@index([status, createdAt])
+}
+
+model EventRegistration {
+  id          String   @id @default(cuid())
+  reference   String   @unique
+  status      String   @default("new")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  event       String
+  eventTitle  String
+  name        String
+  email       String
+  mobile      String
+  institution String
+  consentAt   DateTime
+  ipHash      String?
+  notes       String?
+
+  @@unique([event, email])
+  @@index([event, createdAt])
+}
+
+model ContactEnquiry {
+  id        String   @id @default(cuid())
+  reference String   @unique
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  fullName  String
+  email     String
+  mobile    String
+  iAmA      String
+  message   String
+  consentAt DateTime
+  ipHash    String?
+  notes     String?
+
+  @@index([status, createdAt])
+}
+
+model NewsletterSubscriber {
+  id             String    @id @default(cuid())
+  reference      String    @unique
+  status         String    @default("subscribed") // subscribed | unsubscribed
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  email          String    @unique
+  consentAt      DateTime
+  unsubscribedAt DateTime?
+  ipHash         String?
+}
