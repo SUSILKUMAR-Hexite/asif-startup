@@ -7,7 +7,7 @@ export const programmes: Programme[] = [
     title: "Innovation Challenges",
     tint: "lavender",
     image: {
-      src: "/images/brainstorm-sticky-notes.jpg",
+      src: "/images/brainstorm-sticky-notes.webp",
       alt: "A team brainstorming with sticky notes on a wall",
       brief: "Hackathon / challenge photo (4:3)",
     },
@@ -29,7 +29,7 @@ export const programmes: Programme[] = [
     title: "Startup Bootcamps",
     tint: "peach",
     image: {
-      src: "/images/workshop-room.jpg",
+      src: "/images/workshop-room.webp",
       alt: "A workshop audience watching a presentation",
       brief: "Workshop / classroom photo (4:3)",
     },
@@ -51,7 +51,7 @@ export const programmes: Programme[] = [
     title: "Founder Talks & Mentorship",
     tint: "mint",
     image: {
-      src: "/images/founder-talk.jpg",
+      src: "/images/founder-talk.webp",
       alt: "A speaker talking to an audience in a startup space",
       brief: "Speaker on stage / fireside chat photo (4:3)",
     },
@@ -73,7 +73,7 @@ export const programmes: Programme[] = [
     title: "Startup Showcases & Demo Days",
     tint: "blue",
     image: {
-      src: "/images/demo-day.jpg",
+      src: "/images/demo-day.webp",
       alt: "A presenter on stage at a startup event",
       brief: "Demo day / exhibition photo (4:3)",
     },
@@ -119,6 +119,6 @@ export const events: ProgrammeEvent[] = [
     ],
     speakers: [],
     registration: "open",
-    image: { src: "/images/students-class.jpg", alt: "Students taking notes in a classroom", brief: "Event photo (4:3)" },
+    image: { src: "/images/students-class.webp", alt: "Students taking notes in a classroom", brief: "Event photo (4:3)" },
   },
 ];

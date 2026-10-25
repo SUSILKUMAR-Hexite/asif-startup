@@ -8,14 +8,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 /** The four scenes the hero cycles through (representative photos; see public/images/CREDITS.md). */
 export const scenes = [
   {
-    src: "/images/students-celebrating.jpg",
+    src: "/images/students-celebrating.webp",
     label: "Ideate",
     caption: "Shape a first idea with your team",
     position: "object-[60%_center]",
   },
-  { src: "/images/incubation-space.jpg", label: "Incubate", caption: "Build with workspace and milestones", position: "object-center" },
-  { src: "/images/mentoring-session.jpg", label: "Mentor", caption: "Learn from people who've built", position: "object-[65%_center]" },
-  { src: "/images/demo-day.jpg", label: "Launch", caption: "Pitch to partners on demo day", position: "object-center" },
+  { src: "/images/incubation-space.webp", label: "Incubate", caption: "Build with workspace and milestones", position: "object-center" },
+  { src: "/images/mentoring-session.webp", label: "Mentor", caption: "Learn from people who've built", position: "object-[65%_center]" },
+  { src: "/images/demo-day.webp", label: "Launch", caption: "Pitch to partners on demo day", position: "object-center" },
 ];
 
 const DURATION = 6000;

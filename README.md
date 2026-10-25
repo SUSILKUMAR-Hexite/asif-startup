@@ -103,7 +103,7 @@ public/brand/             Logo (colour, white, mark) · public/downloads/ toolki
 
 All content is typed TypeScript in `src/content/`, and pages only read it through `src/lib/content.ts`.
 
-- **Add a photo:** put the file in `public/images/` and set `src: "/images/your-file.jpg"` on the entry in `src/content/media.ts` (or on the programme, startup or mentor). The placeholder is replaced automatically, and Next.js serves it as AVIF/WebP at responsive sizes.
+- **Add a photo:** convert it to WebP (about 1600 px wide for full-width photos, 1200 px for cards), put it in `public/images/` and set `src: "/images/your-file.webp"` on the entry in `src/content/media.ts` (or on the programme, startup or mentor). Images are served as static files (`images.unoptimized` in `next.config.ts`), so they work on any host without an image-optimisation service.
 - **Add an event:** append to `events` in `src/content/programmes.ts` with a real date, venue and `registration: "open"`. It appears on the homepage (next 3), on the Programs calendar and filters, gets its own `/programs/<slug>` page with a registration form, and is added to the sitemap and Event schema.
 - **Add a startup or mentor:** append to `startups` / `mentors` in `src/content/community.ts` (no `isSample`). Set `featured: true` to show a startup on the homepage.
 - **Testimonials, partners, impact numbers, gallery:** these sections stay hidden until you add real entries.
@@ -160,7 +160,7 @@ Set `ADMIN_PASSWORD` to enable it. It's protected by HTTP Basic auth, which is c
 
 - **SEO:** a unique title, description, canonical URL and Open Graph/Twitter tags on every page, plus a generated branded Open Graph image, `sitemap.xml`, `robots.txt` and breadcrumbs (with BreadcrumbList schema) on inner pages. Organization and WebSite schema contain only confirmed facts. Event schema is added only for real, dated events, and Article schema for guides. The target keywords (startup incubator Kumbakonam, innovation foundation Thanjavur, student startups Tamil Nadu) appear naturally in titles and copy.
 - **Accessibility (WCAG 2.1 AA):** semantic landmarks and a skip link, logical heading order, visible focus states, AA-contrast gradient variants for small text and buttons, labelled form controls with linked error messages, live regions for status, a keyboard-operable mobile menu (focus trap, Esc), tabs (arrow keys), filters and lightbox, and `prefers-reduced-motion` support.
-- **Performance:** static generation with hourly ISR, Server Components by default, Framer Motion features loaded asynchronously, the homepage contact form loaded only when it nears the viewport, a dependency-free newsletter form, self-hosted fonts (decorative font not preloaded), AVIF/WebP responsive images, and a click-to-load Google Map. The hero uses a single one-time photo zoom and text entrance; nothing animates continuously.
+- **Performance:** static generation with hourly ISR, Server Components by default, Framer Motion features loaded asynchronously, the homepage contact form loaded only when it nears the viewport, a dependency-free newsletter form, self-hosted fonts (decorative font not preloaded), pre-optimised WebP images served as static files, and a click-to-load Google Map. The hero uses a single one-time photo zoom and text entrance; nothing animates continuously.
 
 ### Measured results
 

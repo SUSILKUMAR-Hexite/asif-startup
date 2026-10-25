@@ -3,7 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Photos are pre-optimised WebP files in /public, served directly by the CDN.
+    // This avoids depending on the host's on-demand image optimisation service (and its plan limits).
+    unoptimized: true,
   },
   turbopack: {
     rules: {

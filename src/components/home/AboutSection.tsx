@@ -8,7 +8,7 @@ import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { Highlight, SectionHeading } from "@/components/ui/SectionHeading";
 import { IconTile } from "@/components/ui/primitives";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
-import mark from "../../../public/brand/asif-mark.png";
+import mark from "../../../public/brand/asif-mark.webp";
 
 export function AboutSection() {
   return (

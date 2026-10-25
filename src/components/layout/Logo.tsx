@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { clsx } from "clsx";
-import logo from "../../../public/brand/asif-logo.png";
-import logoWhite from "../../../public/brand/asif-logo-white.png";
+import logo from "../../../public/brand/asif-logo.webp";
+import logoWhite from "../../../public/brand/asif-logo-white.webp";
 
 export function Logo({ variant = "color", className, priority }: { variant?: "color" | "white"; className?: string; priority?: boolean }) {
   return (
