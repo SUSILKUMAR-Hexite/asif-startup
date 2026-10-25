@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { HeroScenes } from "./HeroScenes";
@@ -60,20 +60,9 @@ export function HeroSection() {
 
         <HeroScenes>
           <div className="max-w-3xl">
-            <p
-              className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 py-1.5 pr-4 pl-1.5 text-sm font-medium text-white backdrop-blur-md"
-              style={rise(0)}
-            >
-              <span className="bg-brand-button inline-flex size-6 items-center justify-center rounded-full">
-                <MapPin aria-hidden="true" className="size-3.5" />
-              </span>
-              <span className="sm:hidden">{siteConfig.shortName}</span>
-              <span className="hidden sm:inline">{siteConfig.name}</span> · {siteConfig.contact.locality}
-            </p>
-
             <h1
               id="hero-heading"
-              className="mt-6 text-[3.1rem] leading-[0.92] font-extrabold tracking-[-0.045em] text-white sm:text-7xl lg:text-[clamp(4.5rem,min(7.4vw,13vh),8.5rem)]"
+              className="text-[3.1rem] leading-[0.92] font-extrabold tracking-[-0.045em] text-white sm:text-7xl lg:text-[clamp(4.5rem,min(7.4vw,13vh),8.5rem)]"
             >
               <RevealLine delay={80}>Where Ideas</RevealLine>
               <RevealLine delay={200}>
