@@ -17,12 +17,13 @@ export function AboutSection() {
         <Reveal className="relative self-start lg:sticky lg:top-28 lg:col-span-5">
           <div className="shadow-lift relative aspect-[4/5] overflow-hidden rounded-[1.5rem] sm:aspect-[5/4] lg:aspect-[4/5]">
             <PhotoSlot image={media.aboutCampus} tint="peach" sizes="(min-width: 1024px) 40vw, 100vw" />
-          </div>
-          <div className="border-line shadow-lift absolute right-4 -bottom-6 left-4 flex items-center gap-4 rounded-2xl border bg-white p-4 sm:right-[-1rem] sm:left-auto sm:w-72">
-            <Image src={mark} alt="" width={48} height={48} className="size-12 shrink-0" />
-            <p className="text-body text-sm leading-snug">
-              An initiative of the <strong className="text-navy font-semibold">{siteConfig.parentOrganisation}</strong>, Kumbakonam
-            </p>
+            {/* initiative card, sitting inside the photo along its bottom edge */}
+            <div className="shadow-lift absolute inset-x-4 bottom-4 flex items-center gap-4 rounded-2xl bg-white/95 p-4 backdrop-blur sm:inset-x-5 sm:bottom-5">
+              <Image src={mark} alt="" width={48} height={48} className="size-12 shrink-0" />
+              <p className="text-body text-sm leading-snug">
+                An initiative of the <strong className="text-navy font-semibold">{siteConfig.parentOrganisation}</strong>, Kumbakonam
+              </p>
+            </div>
           </div>
         </Reveal>
 

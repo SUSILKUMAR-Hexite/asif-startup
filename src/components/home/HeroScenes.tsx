@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { clsx } from "clsx";
 import { useReducedMotion } from "framer-motion";
+import { heroBlur } from "@/content/hero-blur";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /** The four scenes the hero cycles through (representative photos; see public/images/CREDITS.md). */
@@ -62,6 +63,8 @@ export function HeroScenes({ children }: { children: ReactNode }) {
               alt=""
               fill
               priority={i === 0}
+              placeholder={heroBlur[s.src] ? "blur" : "empty"}
+              blurDataURL={heroBlur[s.src]}
               sizes="100vw"
               quality={80}
               className={clsx("object-cover will-change-transform", s.position, i === active && !reduce && "animate-kenburns")}
