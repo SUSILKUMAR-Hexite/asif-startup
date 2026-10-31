@@ -32,7 +32,6 @@ export const media = {
   bannerMentors: img("/images/mentoring-session.webp", "Two people in a one-to-one mentoring conversation", "Mentors banner"),
   bannerResources: img("/images/library.webp", "A student walking between library shelves", "Resources banner"),
   bannerContact: img("/images/campus-building.webp", "A campus building with a lawn in front", "Contact banner"),
-  bannerApply: img("/images/pair-coding.webp", "Two people working through code on a monitor together", "Application banner"),
 } satisfies Record<string, ImageAsset>;
 
 /** Representative activity photos for the Past Events gallery until real event photos exist. */
