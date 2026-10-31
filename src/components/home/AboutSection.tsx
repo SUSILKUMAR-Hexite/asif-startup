@@ -19,7 +19,7 @@ export function AboutSection() {
             <PhotoSlot image={media.aboutCampus} tint="peach" sizes="(min-width: 1024px) 40vw, 100vw" />
             {/* initiative card, sitting inside the photo along its bottom edge */}
             <div className="shadow-lift absolute inset-x-4 bottom-4 flex items-center gap-4 rounded-2xl bg-white/95 p-4 backdrop-blur sm:inset-x-5 sm:bottom-5">
-              <Image src={mark} alt="" width={48} height={48} className="size-12 shrink-0" />
+              <Image src={mark} alt="" width={48} height={48} unoptimized className="size-12 shrink-0" />
               <p className="text-body text-sm leading-snug">
                 An initiative of the <strong className="text-navy font-semibold">{siteConfig.parentOrganisation}</strong>, Kumbakonam
               </p>

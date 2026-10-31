@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import type { ImageAsset } from "@/content/types";
+import { imageBlur } from "@/content/image-blur";
 import { SectionLabel } from "@/components/ui/SectionHeading";
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
 
@@ -42,7 +43,16 @@ export function PageBanner({ label, title, intro, crumbs, children, image }: Pro
             <div className="animate-rise relative hidden lg:col-span-5 lg:block" style={{ animationDelay: "120ms" }}>
               <div aria-hidden="true" className="bg-brand absolute -inset-3 rotate-3 rounded-[2rem] opacity-25" />
               <div className="shadow-lift relative aspect-[5/4] overflow-hidden rounded-[1.75rem] ring-8 ring-white">
-                <Image src={photo.src!} alt={photo.alt} fill priority sizes="(min-width: 1024px) 40vw, 0px" className="object-cover" />
+                <Image
+                  src={photo.src!}
+                  alt={photo.alt}
+                  fill
+                  preload
+                  placeholder={imageBlur[photo.src!] ? "blur" : "empty"}
+                  blurDataURL={imageBlur[photo.src!]}
+                  sizes="(min-width: 1024px) 40vw, 0px"
+                  className="object-cover"
+                />
               </div>
               <div aria-hidden="true" className="dot-grid absolute -bottom-6 -left-6 -z-10 size-28 rounded-2xl" />
             </div>

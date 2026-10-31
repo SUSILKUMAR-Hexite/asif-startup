@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ImageIcon } from "lucide-react";
 import { clsx } from "clsx";
 import type { ImageAsset, Tint } from "@/content/types";
+import { imageBlur } from "@/content/image-blur";
 
 const tintBg: Record<Tint, string> = {
   blue: "from-[#dfe9ff] via-[#eef3ff] to-[#f6f0ff]",
@@ -34,7 +35,9 @@ export function PhotoSlot({ image, className, sizes = "100vw", priority, tint = 
         alt={image.alt}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={priority}
+        placeholder={imageBlur[image.src] ? "blur" : "empty"}
+        blurDataURL={imageBlur[image.src]}
         className={clsx("object-cover", imgClassName, className)}
       />
     );

@@ -10,7 +10,8 @@ export function Logo({ variant = "color", className, priority }: { variant?: "co
       <Image
         src={variant === "white" ? logoWhite : logo}
         alt="ASIF — ANNAI Startup & Innovation Foundation"
-        priority={priority}
+        preload={priority}
+        unoptimized
         sizes="(min-width: 768px) 180px, 140px"
         className="h-auto w-full"
       />

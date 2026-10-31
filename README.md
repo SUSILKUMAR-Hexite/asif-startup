@@ -103,7 +103,7 @@ public/brand/             Logo (colour, white, mark) · public/downloads/ toolki
 
 All content is typed TypeScript in `src/content/`, and pages only read it through `src/lib/content.ts`.
 
-- **Add a photo:** convert it to WebP (about 1600 px wide for full-width photos, 1200 px for cards), put it in `public/images/` and set `src: "/images/your-file.webp"` on the entry in `src/content/media.ts` (or on the programme, startup or mentor). Images are served as static files (`images.unoptimized` in `next.config.ts`), so they work on any host without an image-optimisation service.
+- **Add a photo:** convert it to WebP (about 1600 px wide for full-width photos, 1200 px for cards), put it in `public/images/` and set `src: "/images/your-file.webp"` on the entry in `src/content/media.ts` (or on the programme, startup or mentor). Then run `npm run images` to generate the smaller copies (`public/images/_w/`) and blur previews (`src/content/image-blur.ts`) and commit them. Images are served as static files through a custom loader (`src/lib/image-loader.ts`), so they work on any host without an image-optimisation service.
 - **Add an event:** append to `events` in `src/content/programmes.ts` with a real date, venue and `registration: "open"`. It appears on the homepage (next 3), on the Programs calendar and filters, gets its own `/programs/<slug>` page with a registration form, and is added to the sitemap and Event schema.
 - **Add a startup or mentor:** append to `startups` / `mentors` in `src/content/community.ts` (no `isSample`). Set `featured: true` to show a startup on the homepage.
 - **Testimonials, partners, impact numbers, gallery:** these sections stay hidden until you add real entries.

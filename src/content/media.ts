@@ -12,7 +12,6 @@ import type { ImageAsset } from "./types";
 const img = (src: string, alt: string, brief: string): ImageAsset => ({ src, alt, brief });
 
 export const media = {
-  hero: img("/images/students-celebrating.webp", "Students smiling as they work on a project together on laptops", "Hero photograph (wide)"),
   aboutCampus: img(
     "/images/coworking-students.webp",
     "Students working side by side on laptops in a shared workspace",
