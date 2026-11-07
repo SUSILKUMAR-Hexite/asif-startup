@@ -51,12 +51,13 @@ All configuration lives in environment variables. Nothing secret is hard-coded. 
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | **Yes (prod)** | Public URL for canonical links, sitemap, Open Graph, emails |
+| `NEXT_PUBLIC_SITE_URL` | **Yes (prod)** | Public URL for canonical links, sitemap, Open Graph, emails. On Vercel it falls back to the project's production domain; set it once a custom domain is live |
 | `DATABASE_URL` | Yes | SQLite file locally; Postgres connection string in production |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | For email | If `SMTP_HOST` is empty, emails are printed to the server log instead |
 | `ASIF_TEAM_EMAIL` | For email | Receives **Submit Your Idea** alerts |
 | `INCUBATION_MANAGER_EMAIL` | For email | Receives **Apply for Incubation** alerts |
 | `MENTOR_COORDINATOR_EMAIL` | For email | Receives **Become a Mentor** alerts |
+| `PARTNERSHIPS_EMAIL` | For email | Receives **Partner With ASIF** enquiries |
 | `EVENT_ORGANISER_EMAIL` | For email | Receives **Event Registration** alerts |
 | `GENERAL_INBOX_EMAIL` | For email | Receives **Contact** enquiries (also the fallback for any unset recipient) |
 | `MAILING_LIST_EMAIL` | Optional | Notified of new **Newsletter** subscribers |
@@ -121,11 +122,12 @@ The structure plan recommends a CMS (Sanity, Strapi or WordPress) for events, st
 
 | Form | Route | Stored in | Alert goes to | Upload |
 |---|---|---|---|---|
-| Submit Your Idea (5 steps) | `/submit-your-idea` | `IdeaSubmission` | `ASIF_TEAM_EMAIL` | Pitch deck, optional |
-| Apply for Incubation (5 steps) | `/apply-for-incubation` | `IncubationApplication` | `INCUBATION_MANAGER_EMAIL` | Pitch deck, **required** |
+| Submit Your Idea (4 steps) | `/submit-your-idea` | `IdeaSubmission` | `ASIF_TEAM_EMAIL` | — |
+| Apply for Incubation (5 steps) | `/apply-for-incubation` | `IncubationApplication` | `INCUBATION_MANAGER_EMAIL` | — (asks for a pitch or website link) |
 | Become a Mentor | `/become-a-mentor` | `MentorApplication` | `MENTOR_COORDINATOR_EMAIL` | — |
+| Partner With ASIF | `/partner-with-asif` | `PartnerEnquiry` | `PARTNERSHIPS_EMAIL` | — |
 | Event / programme registration | `/programs/<slug>#register` | `EventRegistration` | `EVENT_ORGANISER_EMAIL` | — |
-| Contact enquiry | `/contact`, homepage | `ContactEnquiry` | `GENERAL_INBOX_EMAIL` | — |
+| Contact enquiry | `/contact` | `ContactEnquiry` | `GENERAL_INBOX_EMAIL` | — |
 | Newsletter | Footer, `/resources` | `NewsletterSubscriber` | `MAILING_LIST_EMAIL` | — |
 
 Every submission:

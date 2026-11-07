@@ -1,5 +1,25 @@
 # Content and configuration still needed from ASIF
 
+> The site copy follows **ASIF Final Website Copy v2.0**. Its pre-publish checklist (Part 8) is below, with the current status.
+
+## Pre-publish checklist (Website Copy v2.0, Part 8)
+
+| Item | Owner | Done | Status |
+|---|---|---|---|
+| Official ASIF email, phone number and full street address (`src/config/site.ts`) | ASIF team | [ ] | Shown as "to be announced" until supplied |
+| Production domain set for canonical URL and share image | Developer | [x] | Uses `NEXT_PUBLIC_SITE_URL`, else the Vercel production domain (no longer localhost). Set `NEXT_PUBLIC_SITE_URL` for a custom domain |
+| Real photos replace all stock and AI images; consent from people shown; alt text added (`src/content/media.ts`, `src/content/programmes.ts`, `src/components/home/HeroScenes.tsx`) | ASIF team / Developer | [ ] | Placeholder photos still in use; "ASIF in Action" says so. The stock event gallery is hidden |
+| Logo files: colour and white versions, plus favicon | ASIF team | [ ] | Current files in `public/brand/` and `src/app/` |
+| "Our Story" written and verified (`ourStory` in `src/content/about.ts`) | ASIF team | [ ] | Section shows "Our story will be published here soon." |
+| Facilities and equipment named only if they exist | ASIF team | [x] | No lab, tool or equipment is named |
+| Student Innovation Wall: team consent and honest stage labels (`innovationWall` in `src/content/community.ts`) | Coordinator | [ ] | NalamPath and Smart Energy Monitoring are flagged as samples and hidden; the "Ideas wanted" placeholder shows. Remove `isSample` once confirmed |
+| Mentor and partner names or logos only with written confirmation | Coordinator | [x] | None shown |
+| Funding wording reviewed: facilitation only, no guarantees | Coordinator | [ ] | Copy text used as written. Needs sign-off |
+| Privacy Policy and Terms reviewed by the institution | Management | [ ] | See "Legal" below |
+| All 4 forms tested, routed to the right inbox, auto-reply working | Developer | [ ] | Tested locally. Set recipient addresses in production, including `PARTNERSHIPS_EMAIL`, and run `npm run db:migrate` |
+| Social channel links added or section hidden (`social` in `src/config/site.ts`) | ASIF team | [x] | Hidden until a link is added |
+| Mobile, speed and accessibility check (alt text, contrast, keyboard use) | Developer | [ ] | Repeat on the live site |
+
 The website is built and working. These items need **real information from ASIF** before launch. Until then, the site shows a clearly labelled placeholder or empty state, and **nothing is invented**.
 
 The file to edit is in brackets after each item.
@@ -81,7 +101,7 @@ These texts were written fresh for ASIF from the structure plan. Please confirm 
 - [ ] Production domain (`NEXT_PUBLIC_SITE_URL`)
 - [ ] Managed PostgreSQL database (`DATABASE_URL`)
 - [ ] SMTP provider and sending domain (`SMTP_*`, `MAIL_FROM`)
-- [ ] Notification recipients: ASIF team, incubation manager, mentor coordinator, event organiser, general inbox, mailing list
+- [ ] Notification recipients: ASIF team, incubation manager, mentor coordinator, partnerships, event organiser, general inbox, mailing list
 - [ ] Private S3-compatible bucket for pitch decks (`S3_*`)
 - [ ] Admin password for the application tracker (`ADMIN_PASSWORD`)
 - [ ] Optional: Google Analytics 4 property and Search Console verification

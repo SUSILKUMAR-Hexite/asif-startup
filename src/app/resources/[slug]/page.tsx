@@ -72,7 +72,7 @@ export default async function ResourcePage({ params }: PageProps<"/resources/[sl
   const { slug } = await params;
   const r = getResource(slug);
   if (!r?.body) notFound();
-  const kindLabel = r.kind === "news" ? "News" : "Blog";
+  const kindLabel = r.kind === "news" ? "News" : (r.section ?? "Guide");
   const more = getResources()
     .filter((x) => x.slug !== r.slug && x.kind !== "news")
     .slice(0, 3);

@@ -18,10 +18,23 @@ export const media = {
     "Students at the incubation space",
   ),
   ourStory: img("/images/students-laptops.webp", "Students laughing together while working on laptops", "Students collaborating"),
-  joinGroup: img("/images/group-discussion.webp", "A group of young people in an animated discussion", "Group photo of the community"),
-  incubationSpace: img("/images/incubation-space.webp", "An open-plan workspace with desks and meeting areas", "Incubation space (16:9)"),
-  labs: img("/images/lab-glassware.webp", "Laboratory glassware on a bench", "Labs (16:9)"),
-  annaiGroup: img("/images/lecture-hall.webp", "A large lecture hall seen from the back row", "Annai Group campus (4:3)"),
+
+  /**
+   * The three "real photos" in Website Copy v2.0 (H7 uses Photo 2, H8 uses Photo 3, H11 shows all three).
+   * Replace with ASIF's own photos: real photos only, consent from everyone clearly visible,
+   * alt text such as "Students testing an IoT prototype at ASIF". No AI-generated people.
+   */
+  photoPrototype: img(
+    "/images/prototype-sketching.webp",
+    "Hands sketching a product prototype on paper",
+    "Real Photo 1: prototype development",
+  ),
+  photoProject: img(
+    "/images/students-laptops.webp",
+    "Students working together on laptops",
+    "Real Photo 2: student innovation / project development",
+  ),
+  photoTraining: img("/images/students-class.webp", "Students taking notes in a classroom", "Real Photo 3: training and skill development"),
 
   /** Inner page banners */
   bannerAbout: img("/images/coworking-students.webp", "Students working together on laptops", "About banner"),

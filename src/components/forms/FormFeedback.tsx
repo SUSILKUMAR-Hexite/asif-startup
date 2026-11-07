@@ -5,6 +5,9 @@ import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { EASE } from "@/components/ui/motion";
 
+/** Success message for every form (Website Copy v2.0, Part 5). */
+export const SUCCESS_MESSAGE = "Thank you. Your submission has reached the ASIF team. We will get back to you soon.";
+
 export function FormError({ message }: { message: string }) {
   return (
     <div

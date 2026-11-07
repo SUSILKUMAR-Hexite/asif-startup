@@ -7,8 +7,9 @@ import type {
   IncubationInput,
   MentorInput,
   NewsletterInput,
+  PartnerInput,
 } from "@/lib/forms/schemas";
-import { getEvent, getProgramme } from "@/lib/content";
+import { getEvent, getProgrammeListing } from "@/lib/content";
 import { absoluteUrl } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { db } from "./db";
@@ -33,10 +34,14 @@ export const ownerFor: Record<FormKind, Recipient> = {
   idea: "ASIF_TEAM_EMAIL",
   incubation: "INCUBATION_MANAGER_EMAIL",
   mentor: "MENTOR_COORDINATOR_EMAIL",
+  partner: "PARTNERSHIPS_EMAIL",
   event: "EVENT_ORGANISER_EMAIL",
   contact: "GENERAL_INBOX_EMAIL",
   newsletter: "MAILING_LIST_EMAIL",
 };
+
+/** On-screen success line for every form (Website Copy v2.0, Part 5). */
+const SUCCESS_MESSAGE = "Thank you. Your submission has reached the ASIF team. We will get back to you soon.";
 
 const adminLink = (kind: FormKind) => absoluteUrl(`/admin?form=${kind}`);
 const consentAt = () => new Date();
@@ -82,14 +87,12 @@ export async function handleIdea(d: IdeaInput, ctx: Ctx): Promise<Result> {
       email: d.email,
       mobile: d.mobile,
       institution: d.institution,
+      yearOfStudy: d.yearOfStudy,
       ideaTitle: d.ideaTitle,
       problem: d.problem,
       solution: d.solution,
       stage: d.stage,
-      teamSize: d.teamSize,
-      sector: d.sector,
-      pitchDeckKey: ctx.file?.key,
-      pitchDeckName: ctx.file?.originalName,
+      teamMembers: d.teamMembers || null,
       consentAt: consentAt(),
       ipHash: ctx.ipHash,
     },
@@ -102,48 +105,37 @@ export async function handleIdea(d: IdeaInput, ctx: Ctx): Promise<Result> {
     rows: [
       ["Name", d.name],
       ["Email", d.email],
-      ["Mobile", d.mobile],
-      ["Institution", d.institution],
+      ["Phone", d.mobile],
+      ["College and department", d.institution],
+      ["Year", d.yearOfStudy],
       ["Idea title", d.ideaTitle],
       ["Problem", d.problem],
-      ["Solution", d.solution],
+      ["Proposed solution", d.solution],
       ["Stage", d.stage],
-      ["Team size", d.teamSize],
-      ["Sector", d.sector],
-      ["Pitch deck", ctx.file ? `${ctx.file.originalName} (in tracker)` : "Not provided"],
+      ["Team members", d.teamMembers || "—"],
     ],
     confirmSubject: `We've received your idea — ${reference}`,
-    confirmIntro: `Thank you for submitting "${d.ideaTitle}" to ASIF. Our team will review it and get in touch about the next step. Please keep your reference number for any follow-up.`,
+    confirmIntro: SUCCESS_MESSAGE,
   });
-  return { reference, message: "Your idea has been submitted." };
+  return { reference, message: SUCCESS_MESSAGE };
 }
 
 export async function handleIncubation(d: IncubationInput, ctx: Ctx): Promise<Result> {
-  if (!ctx.file) throw new SubmissionError("Please upload your pitch deck", { pitchDeck: "A pitch deck is required" });
   const reference = newReference("incubation");
   await db.incubationApplication.create({
     data: {
       reference,
-      startupName: d.startupName,
-      website: d.website || null,
-      sector: d.sector,
-      location: d.location,
-      description: d.description,
-      registration: d.registration,
       founderName: d.founderName,
       founderEmail: d.founderEmail,
       founderMobile: d.founderMobile,
-      founderRole: d.founderRole,
-      institution: d.institution || null,
-      coFounders: d.coFounders || null,
-      teamSize: d.teamSize,
+      startupName: d.startupName,
+      sector: d.sector,
       stage: d.stage,
-      revenueStatus: d.revenueStatus,
+      teamSize: d.teamSize,
+      description: d.description,
       traction: d.traction,
       supportNeeded: d.supportNeeded.join(", "),
-      supportDetails: d.supportDetails || null,
-      pitchDeckKey: ctx.file.key,
-      pitchDeckName: ctx.file.originalName,
+      website: d.website,
       consentAt: consentAt(),
       ipHash: ctx.ipHash,
     },
@@ -154,29 +146,22 @@ export async function handleIncubation(d: IncubationInput, ctx: Ctx): Promise<Re
     applicant: { name: d.founderName, email: d.founderEmail },
     ownerSubject: `Incubation application: ${d.startupName}`,
     rows: [
-      ["Startup", d.startupName],
-      ["Website", d.website || "—"],
-      ["Sector", d.sector],
-      ["Location", d.location],
-      ["Registration", d.registration],
-      ["Description", d.description],
-      ["Founder", `${d.founderName} (${d.founderRole})`],
+      ["Founder", d.founderName],
       ["Email", d.founderEmail],
-      ["Mobile", d.founderMobile],
-      ["Institution", d.institution || "—"],
-      ["Co-founders", d.coFounders || "—"],
-      ["Team size", d.teamSize],
+      ["Phone", d.founderMobile],
+      ["Venture", d.startupName],
+      ["Domain", d.sector],
       ["Stage", d.stage],
-      ["Revenue", d.revenueStatus],
-      ["Traction", d.traction],
+      ["Team size", d.teamSize],
+      ["Problem and solution", d.description],
+      ["Traction so far", d.traction],
       ["Support needed", d.supportNeeded.join(", ")],
-      ["Support details", d.supportDetails || "—"],
-      ["Pitch deck", `${ctx.file.originalName} (in tracker)`],
+      ["Pitch or website link", d.website],
     ],
     confirmSubject: `Your ASIF incubation application — ${reference}`,
-    confirmIntro: `Thank you for applying to incubate ${d.startupName} with ASIF. The incubation team will review your application and pitch deck and contact you about the next stage.`,
+    confirmIntro: SUCCESS_MESSAGE,
   });
-  return { reference, message: "Your incubation application has been submitted." };
+  return { reference, message: SUCCESS_MESSAGE };
 }
 
 export async function handleMentor(d: MentorInput, ctx: Ctx): Promise<Result> {
@@ -186,14 +171,12 @@ export async function handleMentor(d: MentorInput, ctx: Ctx): Promise<Result> {
       reference,
       name: d.name,
       email: d.email,
-      mobile: d.mobile || null,
       organisation: d.organisation,
       designation: d.designation,
       expertise: d.expertise.join(", "),
       experience: d.experience,
-      experienceSummary: d.experienceSummary,
-      linkedin: d.linkedin,
       availability: d.availability,
+      linkedin: d.linkedin,
       consentAt: consentAt(),
       ipHash: ctx.ipHash,
     },
@@ -206,25 +189,58 @@ export async function handleMentor(d: MentorInput, ctx: Ctx): Promise<Result> {
     rows: [
       ["Name", d.name],
       ["Email", d.email],
-      ["Phone", d.mobile || "—"],
       ["Organisation", d.organisation],
-      ["Role", d.designation],
-      ["Expertise", d.expertise.join(", ")],
-      ["Experience", d.experience],
-      ["Summary", d.experienceSummary],
-      ["LinkedIn", d.linkedin],
+      ["Designation", d.designation],
+      ["Areas of expertise", d.expertise.join(", ")],
+      ["Years of experience", d.experience],
       ["Availability", d.availability],
+      ["LinkedIn", d.linkedin],
     ],
     confirmSubject: `Thank you for offering to mentor with ASIF — ${reference}`,
-    confirmIntro:
-      "Thank you for your interest in mentoring ASIF founders. Our mentor coordinator will review your profile and reach out to discuss how you would like to contribute.",
+    confirmIntro: SUCCESS_MESSAGE,
   });
-  return { reference, message: "Your mentor application has been submitted." };
+  return { reference, message: SUCCESS_MESSAGE };
+}
+
+export async function handlePartner(d: PartnerInput, ctx: Ctx): Promise<Result> {
+  const reference = newReference("partner");
+  await db.partnerEnquiry.create({
+    data: {
+      reference,
+      organisation: d.organisation,
+      organisationType: d.organisationType,
+      contactPerson: d.contactPerson,
+      email: d.email,
+      phone: d.phone,
+      areas: d.areas.join(", "),
+      message: d.message,
+      consentAt: consentAt(),
+      ipHash: ctx.ipHash,
+    },
+  });
+  await notify({
+    kind: "partner",
+    reference,
+    applicant: { name: d.contactPerson, email: d.email },
+    ownerSubject: `Partner With ASIF: ${d.organisation}`,
+    rows: [
+      ["Organisation", d.organisation],
+      ["Type", d.organisationType],
+      ["Contact person", d.contactPerson],
+      ["Email", d.email],
+      ["Phone", d.phone],
+      ["Area of collaboration", d.areas.join(", ")],
+      ["Message", d.message],
+    ],
+    confirmSubject: `Thank you for your interest in partnering with ASIF — ${reference}`,
+    confirmIntro: SUCCESS_MESSAGE,
+  });
+  return { reference, message: SUCCESS_MESSAGE };
 }
 
 export async function handleEvent(d: EventRegistrationInput, ctx: Ctx): Promise<Result> {
   const event = getEvent(d.event);
-  const programme = event ? undefined : getProgramme(d.event);
+  const programme = event ? undefined : getProgrammeListing(d.event);
   if (!event && !programme) throw new SubmissionError("This programme could not be found");
   if (event && event.registration !== "open") throw new SubmissionError("Registration for this event is not open");
   const title = event?.title ?? `${programme!.title} — next edition`;
@@ -293,9 +309,9 @@ export async function handleContact(d: ContactInput, ctx: Ctx): Promise<Result> 
       ["Message", d.message],
     ],
     confirmSubject: `We've received your message — ${reference}`,
-    confirmIntro: "Thank you for getting in touch with ASIF. A member of our team will reply to you shortly.",
+    confirmIntro: SUCCESS_MESSAGE,
   });
-  return { reference, message: "Thank you — your message has been sent." };
+  return { reference, message: SUCCESS_MESSAGE };
 }
 
 export async function handleNewsletter(d: NewsletterInput, ctx: Ctx): Promise<Result> {

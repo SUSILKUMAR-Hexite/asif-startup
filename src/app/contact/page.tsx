@@ -4,7 +4,8 @@ import { fullAddressLine, siteConfig } from "@/config/site";
 import { media } from "@/content/media";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { CTASection } from "@/components/layout/CTASection";
-import { ContactDetails } from "@/components/home/ContactSection";
+import { ContactDetails, mapsUrl } from "@/components/content/ContactDetails";
+import { ButtonLink } from "@/components/ui/Button";
 import { MapEmbed } from "@/components/content/MapEmbed";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { ContactFormFromQuery } from "@/components/forms/ContactFormFromQuery";
@@ -13,9 +14,9 @@ import { Reveal } from "@/components/ui/motion";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact Us — Kumbakonam, Thanjavur District",
-  description:
-    "Get in touch with ANNAI Startup & Innovation Foundation (ASIF) in Kumbakonam, Thanjavur District, Tamil Nadu — for programmes, incubation, mentoring or partnerships.",
+  title: "Contact ASIF | Kumbakonam, Tamil Nadu",
+  absoluteTitle: true,
+  description: "Get in touch with ASIF for programmes, partnerships and incubation enquiries.",
   path: "/contact",
 });
 
@@ -29,11 +30,21 @@ export default function ContactPage() {
         crumbs={[{ label: "Contact", href: "/contact" }]}
         title={
           <>
-            Let&apos;s Create <Highlight>What&apos;s Next.</Highlight>
+            Let&apos;s Build <Highlight>What&apos;s Next.</Highlight>
           </>
         }
-        intro="Students, founders, mentors and partners — tell us what you have in mind and we'll point you to the right next step."
-      />
+        intro="Questions about a programme, a partnership or where to start? Send us a note and it will reach the right person at ASIF."
+      >
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <ButtonLink href="#enquiry">Submit an Enquiry</ButtonLink>
+          <ButtonLink href="/submit-your-idea" variant="navy">
+            Submit Your Idea
+          </ButtonLink>
+          <ButtonLink href={mapsUrl} variant="outline" target="_blank" rel="noopener noreferrer">
+            Open in Google Maps
+          </ButtonLink>
+        </div>
+      </PageBanner>
 
       <section aria-label="Contact details and map" className="section-y container-site">
         <div className="grid gap-10 lg:grid-cols-12">
@@ -48,9 +59,6 @@ export default function ContactPage() {
               query={contact.streetAddress ? fullAddressLine : contact.mapQuery}
               label={`${contact.locality}, ${contact.district}`}
             />
-            {!contact.streetAddress && (
-              <p className="text-muted mt-3 text-sm">The map shows Kumbakonam until the exact campus address is published.</p>
-            )}
           </Reveal>
         </div>
       </section>

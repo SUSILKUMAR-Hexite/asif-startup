@@ -1,20 +1,27 @@
 import type { Metadata } from "next";
 import { media } from "@/content/media";
 import { PageBanner } from "@/components/layout/PageBanner";
-import { CTASection } from "@/components/layout/CTASection";
 import { StartupsExplorer } from "@/components/content/DirectoryExplorers";
+import { ButtonLink } from "@/components/ui/Button";
 import { Highlight } from "@/components/ui/SectionHeading";
-import { getStartups } from "@/lib/content";
+import { InnovationWall } from "@/components/home/InnovationWall";
+import { getInnovationWall, getStartups } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 
+/** SEO (Part 6). */
 export const metadata: Metadata = buildMetadata({
-  title: "Startups — The ASIF Portfolio",
-  description:
-    "Meet the student and early-stage startups building with ANNAI Startup & Innovation Foundation in Kumbakonam. Filter the ASIF portfolio by sector and stage.",
+  title: "Startups & Ventures | ASIF",
+  absoluteTitle: true,
+  description: "Ventures emerging from the ASIF ecosystem and ideas born at Annai.",
   path: "/startups",
 });
 
+/**
+ * Startups page (Part 4). Sections: Startup portfolio (the body text above is its empty state),
+ * Student Innovation Wall (Part 3 H13), Apply for Incubation button.
+ */
 export default function StartupsPage() {
+  const startups = getStartups();
   return (
     <>
       <PageBanner
@@ -23,18 +30,22 @@ export default function StartupsPage() {
         crumbs={[{ label: "Startups", href: "/startups" }]}
         title={
           <>
-            Ventures Taking <Highlight>Flight.</Highlight>
+            Startups <Highlight>&amp; Ventures</Highlight>
           </>
         }
-        intro="The startups incubated and supported by ASIF — from student teams testing their first prototype to ventures finding their first customers."
+        intro="Our startup portfolio is under development. Ventures emerging through the ASIF ecosystem will be featured here. Building something? Your venture could be among the first."
       />
-      <StartupsExplorer startups={getStartups()} />
-      <CTASection
-        title="Want to See Your Startup Here?"
-        text="Apply for incubation and get workspace, mentors and milestones that keep your venture moving."
-        primary={{ label: "Apply for Incubation", href: "/apply-for-incubation" }}
-        secondary={{ label: "Submit Your Idea", href: "/submit-your-idea" }}
-      />
+
+      {/* Startup portfolio: listed only once real, approved ventures exist (no fake names, logos or numbers). */}
+      {startups.length > 0 && <StartupsExplorer startups={startups} />}
+
+      <InnovationWall projects={getInnovationWall()} />
+
+      <section aria-label="Apply for Incubation" className="container-site py-16 text-center md:py-20">
+        <ButtonLink href="/apply-for-incubation" size="lg">
+          Apply for Incubation
+        </ButtonLink>
+      </section>
     </>
   );
 }

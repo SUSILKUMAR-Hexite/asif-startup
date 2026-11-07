@@ -58,11 +58,11 @@ export function StartupsExplorer({ startups }: { startups: Startup[] }) {
                 <Rocket aria-hidden="true" className="icon-gradient size-6" />
               </IconTile>
             }
-            title={startups.length === 0 ? "Our portfolio is being built" : "No startups match these filters"}
+            title={startups.length === 0 ? "Our startup portfolio is under development." : "No startups match these filters"}
             action={<ButtonLink href="/apply-for-incubation">Apply for Incubation</ButtonLink>}
           >
             {startups.length === 0
-              ? "Profiles of ASIF-incubated startups will be published here as ventures join the programme."
+              ? "Ventures emerging through the ASIF ecosystem will be featured here."
               : "Try a different sector or stage."}
           </EmptyState>
         )}

@@ -1,22 +1,30 @@
 import type { Metadata } from "next";
 import { media } from "@/content/media";
+import { resourceSections } from "@/content/types";
 import { PageBanner } from "@/components/layout/PageBanner";
-import { ResourcesExplorer } from "@/components/content/ResourcesExplorer";
-import { NewsletterForm } from "@/components/forms/NewsletterForm";
-import { Highlight, ScriptNote } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/motion";
-import { ButtonLink } from "@/components/ui/Button";
-import { getGallery, getResources } from "@/lib/content";
+import { ResourceCard } from "@/components/content/cards";
+import { Highlight } from "@/components/ui/SectionHeading";
+import { Stagger, StaggerItem } from "@/components/ui/motion";
+import { getResources } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Resources — Founder Guides, Toolkits, News & Gallery",
-  description:
-    "Practical guides, downloadable toolkits, news and event photos from ASIF — free resources for student startups and early-stage founders in Tamil Nadu.",
+  title: "Resources for Innovators and Founders | ASIF",
+  description: "Templates and guides from ASIF for student innovators and early-stage founders.",
   path: "/resources",
 });
 
+/**
+ * Resources page (Part 4, proposed). Sections in the copy's order: Idea canvas and templates,
+ * How to write a problem statement, Pitch deck guide, Funding schemes overview, IPR basics, FAQs.
+ * Rule: publish only sections that actually have content; hide the rest until ready.
+ */
 export default function ResourcesPage() {
+  const resources = getResources();
+  const sections = resourceSections
+    .map((title) => ({ title, items: resources.filter((r) => r.section === title) }))
+    .filter((s) => s.items.length > 0);
+
   return (
     <>
       <PageBanner
@@ -25,38 +33,44 @@ export default function ResourcesPage() {
         crumbs={[{ label: "Resources", href: "/resources" }]}
         title={
           <>
-            Learn Faster. <Highlight>Build Smarter.</Highlight>
+            Resources for Innovators <Highlight>and Founders</Highlight>
           </>
         }
-        intro="Guides, worksheets and news from ASIF — practical material you can use on your idea today."
-      />
+      >
+        {sections.length > 1 && (
+          <nav aria-label="Sections on this page" className="mt-8 flex flex-wrap gap-2">
+            {sections.map((s) => (
+              <a
+                key={s.title}
+                href={`#${s.title.toLowerCase().replace(/[^a-z]+/g, "-")}`}
+                className="border-navy/10 text-navy hover:border-navy/30 rounded-full border bg-white px-4 py-2 text-sm font-medium transition hover:-translate-y-0.5"
+              >
+                {s.title}
+              </a>
+            ))}
+          </nav>
+        )}
+      </PageBanner>
 
-      <ResourcesExplorer resources={getResources()} gallery={getGallery()} />
-
-      {/* Closing action: Subscribe */}
-      <section aria-labelledby="subscribe-heading" className="container-site pb-20 md:pb-28">
-        <Reveal className="bg-navy relative isolate overflow-hidden rounded-[1.75rem] px-6 py-14 sm:px-12 md:py-16">
-          <div
-            aria-hidden="true"
-            className="absolute -top-24 -right-24 -z-10 size-96 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-purple)_60%,transparent),transparent)]"
-          />
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div>
-              <ScriptNote className="!text-orange">Ideas · People · Possibilities</ScriptNote>
-              <h2 id="subscribe-heading" className="mt-3 text-3xl text-white sm:text-4xl">
-                Get New Resources in Your Inbox
+      <div className="container-site section-y space-y-16">
+        {sections.map((s) => {
+          const id = s.title.toLowerCase().replace(/[^a-z]+/g, "-");
+          return (
+            <section key={s.title} id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-28">
+              <h2 id={`${id}-heading`} className="text-3xl">
+                {s.title}
               </h2>
-              <p className="mt-4 text-lg text-white/75">
-                Subscribe for new guides, toolkits, programme announcements and open calls. Occasional emails, never spam.
-              </p>
-              <ButtonLink href="/submit-your-idea" variant="white" className="mt-6">
-                Submit Your Idea
-              </ButtonLink>
-            </div>
-            <NewsletterForm tone="dark" />
-          </div>
-        </Reveal>
-      </section>
+              <Stagger className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {s.items.map((r) => (
+                  <StaggerItem key={r.slug}>
+                    <ResourceCard resource={r} />
+                  </StaggerItem>
+                ))}
+              </Stagger>
+            </section>
+          );
+        })}
+      </div>
     </>
   );
 }

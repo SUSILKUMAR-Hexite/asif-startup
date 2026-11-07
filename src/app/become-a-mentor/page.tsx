@@ -22,7 +22,7 @@ export default function BecomeAMentorPage() {
           Your Experience Can <Highlight>Launch a Venture.</Highlight>
         </>
       }
-      intro="Mentors help ASIF founders make better decisions, faster. Whether you can give an hour a month or a day at a demo day, your perspective matters."
+      intro="Share your experience with young founders."
       steps={[
         "You receive a confirmation email.",
         "Our mentor coordinator reviews your profile.",

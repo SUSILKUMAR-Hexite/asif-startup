@@ -1,28 +1,35 @@
-import type { Programme, ProgrammeEvent, ProgrammeType } from "./types";
+import type { Programme, ProgrammeEvent, ProgrammeListing, ProgrammeType } from "./types";
 
-/** The four programme formats (PDF §3 row 7). Formats, not dated events. */
+/**
+ * Programs (Website Copy v2.0, Part 4 "Programs page").
+ * The eight programmes are listed in `programmeList` in the copy's order. The four shown on the
+ * homepage (Part 3 H12) have their own subpage (Part 2: "Programs (+ 4 subpages)") in `programmes`.
+ * Show a date only when an edition is confirmed (add it to `events`).
+ */
+
+/** The four programmes with a subpage. `summary` is the Programs page description. */
 export const programmes: Programme[] = [
   {
     slug: "innovation-challenges",
-    title: "Innovation Challenges",
+    title: "Idea Challenges & Hackathons",
     tint: "lavender",
     image: {
       src: "/images/brainstorm-sticky-notes.webp",
       alt: "A team brainstorming with sticky notes on a wall",
       brief: "Hackathon / challenge photo (4:3)",
     },
-    summary: "Time-boxed challenges and hackathons where teams tackle real problem statements and present solutions to a panel.",
+    summary: "Time-boxed challenges where teams tackle real problem statements and present solutions to a panel.",
     about: [
-      "Innovation Challenges give students a low-risk way to test whether they enjoy building something from scratch. Teams receive a problem statement — often drawn from industry, the community or campus life — and work against the clock to understand it and propose a solution.",
-      "The best ideas do not stop at the final presentation. Promising teams are invited to submit their idea to ASIF for validation support and may continue into incubation.",
+      "Idea Challenges give students a low-risk way to test whether they enjoy building something from scratch. Teams receive a problem statement, often drawn from industry, the community or campus life, and work against the clock to understand it and propose a solution.",
+      "The best ideas do not stop at the final presentation. Promising teams are invited to submit their idea to ASIF and may continue towards incubation.",
     ],
     format: [
       "Problem statements shared in advance or on the day",
       "Team formation and mentor check-ins during the challenge",
-      "Final pitches judged on problem understanding, feasibility and impact",
+      "Final presentations to a panel",
     ],
     audience: "Students from every department, individually or in teams",
-    outcomes: ["Hands-on problem-solving experience", "Feedback from mentors and judges", "A route into ASIF validation support"],
+    outcomes: ["Hands-on problem-solving experience", "Feedback from mentors and the panel", "A route to submit your idea to ASIF"],
   },
   {
     slug: "startup-bootcamps",
@@ -33,38 +40,34 @@ export const programmes: Programme[] = [
       alt: "A workshop audience watching a presentation",
       brief: "Workshop / classroom photo (4:3)",
     },
-    summary: "Intensive, hands-on workshops that walk you through customer discovery, business models, finance basics and pitching.",
+    summary: "Intensive, hands-on workshops on customer discovery, business models, finance basics and pitching.",
     about: [
-      "Bootcamps compress the first lessons of starting up into a few focused days. Instead of lectures, participants work on their own idea throughout — interviewing potential users, sketching a business model and refining a pitch.",
+      "Bootcamps compress the first lessons of starting up into a few focused days. Instead of lectures, participants work on their own idea throughout: talking to potential users, sketching a business model and refining a pitch.",
       "They are designed for people who are curious about entrepreneurship as well as those already working on a venture who want a structured reset.",
     ],
     format: [
       "Short, practical modules with exercises on your own idea",
-      "Templates and toolkits to keep using after the bootcamp",
-      "A closing pitch session with structured feedback",
+      "Templates to keep using after the bootcamp",
+      "A closing pitch session with feedback",
     ],
     audience: "Students and early-stage founders",
-    outcomes: ["A tested business model canvas", "A first pitch", "Practical founder skills"],
+    outcomes: ["A first business model", "A first pitch", "Practical founder skills"],
   },
   {
     slug: "founder-talks-mentorship",
-    title: "Founder Talks & Mentorship",
+    title: "Founder Talks & Mentor Sessions",
     tint: "mint",
     image: {
       src: "/images/founder-talk.webp",
       alt: "A speaker talking to an audience in a startup space",
       brief: "Speaker on stage / fireside chat photo (4:3)",
     },
-    summary: "Candid conversations with founders and practitioners, followed by small-group mentoring for teams who want to go deeper.",
+    summary: "Candid conversations with founders and practitioners, followed by small-group mentoring.",
     about: [
-      "Founder Talks bring people who have built ventures to campus to share what actually happened — the decisions, the mistakes and what they would do differently.",
-      "Each talk is paired with mentoring time, so teams working on ideas can ask specific questions and get advice on their own situation.",
+      "Founder Talks bring people who have built ventures to campus to share what actually happened: the decisions, the mistakes and what they would do differently.",
+      "Each talk is followed by small-group mentoring, so teams working on ideas can ask specific questions about their own situation.",
     ],
-    format: [
-      "A talk or fireside conversation with open Q&A",
-      "Small-group or one-to-one mentoring slots",
-      "Networking with the speaker and ASIF community",
-    ],
+    format: ["A talk or conversation with open Q&A", "Small-group mentoring", "Time to meet the speaker"],
     audience: "Students, founders and anyone curious about starting up",
     outcomes: ["First-hand insight into building a venture", "Direct mentor feedback", "New connections"],
   },
@@ -77,20 +80,47 @@ export const programmes: Programme[] = [
       alt: "A presenter on stage at a startup event",
       brief: "Demo day / exhibition photo (4:3)",
     },
-    summary: "A stage for ventures to present their progress to mentors, partners, institutions and potential investors.",
+    summary: "A stage for ventures to present progress to mentors, partners, institutions and potential investors.",
     about: [
-      "Showcases and Demo Days are where ASIF ventures present what they have built. Founders demonstrate their product, share evidence of traction and explain what support they need next.",
-      "For partners and funders, they are a chance to meet early-stage teams from the region in one place.",
+      "Showcases and Demo Days are where ventures present what they have built. Founders demonstrate their product, share their progress and explain what support they need next.",
+      "For mentors, partners and institutions, they are a chance to meet early-stage teams from the region in one place.",
     ],
-    format: [
-      "Short, rehearsed pitches from selected ventures",
-      "Product demonstrations and exhibition booths",
-      "Structured networking with partners and guests",
-    ],
-    audience: "ASIF ventures, partners, funders and the wider community",
-    outcomes: ["Visibility for ventures", "Partner and investor conversations", "Feedback from experienced reviewers"],
+    format: ["Short pitches from ventures", "Product demonstrations", "Time to meet mentors, partners and guests"],
+    audience: "Ventures, mentors, partners, institutions and potential investors",
+    outcomes: ["Visibility for ventures", "Conversations with mentors and partners", "Feedback on progress"],
   },
 ];
+
+/** All eight programmes on the Programs page, in the copy's order (Part 4). */
+export const programmeList: ProgrammeListing[] = [
+  {
+    slug: "innovation-awareness",
+    title: "Innovation Awareness Programmes",
+    summary: "Introductory sessions that show students and faculty how ideas become innovations.",
+  },
+  { slug: "innovation-challenges", title: programmes[0].title, summary: programmes[0].summary },
+  {
+    slug: "entrepreneurship-development-programmes",
+    title: "Entrepreneurship Development Programmes",
+    summary: "Structured programmes on starting and running a venture.",
+  },
+  { slug: "startup-bootcamps", title: programmes[1].title, summary: programmes[1].summary },
+  {
+    slug: "technical-training-prototyping",
+    title: "Technical Training & Prototype Development",
+    summary: "Skill-building and guided build programmes for turning ideas into working prototypes.",
+  },
+  { slug: "founder-talks-mentorship", title: programmes[2].title, summary: programmes[2].summary },
+  {
+    slug: "industry-interaction",
+    title: "Industry Interaction",
+    summary: "Sessions and visits that connect teams with industry problems and professionals.",
+  },
+  { slug: "startup-showcases-demo-days", title: programmes[3].title, summary: programmes[3].summary },
+];
+
+/** Programmes that have a subpage. */
+export const hasSubpage = (slug: string) => programmes.some((p) => p.slug === slug);
 
 export const programmeTypeLabel: Record<ProgrammeType, string> = Object.fromEntries(programmes.map((p) => [p.slug, p.title])) as Record<
   ProgrammeType,
@@ -98,27 +128,7 @@ export const programmeTypeLabel: Record<ProgrammeType, string> = Object.fromEntr
 >;
 
 /**
- * Dated events. Add only confirmed events here (or in the CMS).
- * The sample below is shown only when SHOW_SAMPLE_CONTENT is enabled.
+ * Dated editions. Add an entry ONLY when the date is confirmed (Part 1 #13): it then shows its date
+ * on the programme card and the "Programme calendar coming soon" banner is replaced.
  */
-export const events: ProgrammeEvent[] = [
-  {
-    isSample: true,
-    slug: "sample-innovation-challenge",
-    title: "Sample Event — Campus Innovation Challenge",
-    type: "innovation-challenges",
-    startDate: "2027-01-20",
-    venue: "Venue to be confirmed",
-    summary: "Layout preview only. Replace with a confirmed ASIF event before launch.",
-    about: [
-      "This is sample content used to preview the event detail layout. It is not a real ASIF event and is hidden from production builds.",
-    ],
-    agenda: [
-      { time: "09:30", title: "Agenda item", detail: "Replace with the confirmed agenda" },
-      { time: "11:00", title: "Agenda item" },
-    ],
-    speakers: [],
-    registration: "open",
-    image: { src: "/images/students-class.webp", alt: "Students taking notes in a classroom", brief: "Event photo (4:3)" },
-  },
-];
+export const events: ProgrammeEvent[] = [];

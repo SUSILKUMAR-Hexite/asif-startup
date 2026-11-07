@@ -6,6 +6,7 @@ const prefix: Record<FormKind, string> = {
   idea: "IDEA",
   incubation: "INC",
   mentor: "MEN",
+  partner: "PAR",
   event: "EVT",
   contact: "ENQ",
   newsletter: "NEWS",

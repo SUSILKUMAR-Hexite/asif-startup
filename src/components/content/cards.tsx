@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CalendarDays, Clock, Download, MapPin } from "lucide-react";
 import { clsx } from "clsx";
-import type { Mentor, Programme, ProgrammeEvent, Resource, Service, Startup } from "@/content/types";
+import type { Mentor, Programme, ProgrammeEvent, ProgrammeListing, Resource, Service, Startup } from "@/content/types";
 import { programmeTypeLabel } from "@/content/programmes";
 import { Icon } from "@/components/ui/Icon";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
@@ -18,29 +18,24 @@ const stretched = "after:absolute after:inset-0 after:z-10 after:content-['']";
 /* ── Service ─────────────────────────────────────────────── */
 export function ServiceCard({ service, headingLevel: H = "h3" }: { service: Service; headingLevel?: "h2" | "h3" }) {
   return (
-    <article className={clsx(cardBase, "p-6 sm:p-7")}>
-      <IconTile
-        tint={service.tint}
-        className="size-14 transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:-translate-y-1 group-hover:rotate-[-6deg]"
-      >
-        <Icon name={service.icon} className="size-6" />
-      </IconTile>
-      <H className="mt-5 text-xl">
+    <article className={clsx(cardBase, "p-6")}>
+      <div className="flex items-start justify-between gap-3">
+        <IconTile
+          tint={service.tint}
+          className="size-14 transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:-translate-y-1 group-hover:rotate-[-6deg]"
+        >
+          <Icon name={service.icon} className="size-6" />
+        </IconTile>
+        <span aria-hidden="true" className="font-display text-navy/15 text-3xl font-bold">
+          {service.number}
+        </span>
+      </div>
+      <H className="mt-5 text-lg leading-snug">
         <Link href={`/what-we-do#${service.slug}`} className={clsx(stretched, "focus-visible:outline-none")}>
           {service.title}
         </Link>
       </H>
-      <p className="mt-3 leading-relaxed">{service.summary}</p>
-      <dl className="border-line mt-5 space-y-2 border-t pt-5 text-sm">
-        <div className="flex gap-2">
-          <dt className="text-navy shrink-0 font-semibold">For:</dt>
-          <dd>{service.audience}</dd>
-        </div>
-        <div className="flex gap-2">
-          <dt className="text-navy shrink-0 font-semibold">Benefit:</dt>
-          <dd>{service.benefit}</dd>
-        </div>
-      </dl>
+      <p className="mt-2.5 text-[0.95rem] leading-relaxed">{service.summary}</p>
       <span className="font-display text-purple-deep mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold">
         Learn more
         <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -64,26 +59,61 @@ export function ProgramCard({ programme, nextEvent }: { programme: Programme; ne
         </div>
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <Pill>
-            <CalendarDays aria-hidden="true" className="size-3.5" />
-            {nextEvent ? formatDate(nextEvent.startDate) : "Dates to be announced"}
-          </Pill>
-          <Pill className={open ? "bg-tint-mint text-[#0b6b49]" : "bg-tint-peach text-orange-deep"}>
-            {open ? "Registration open" : "Register interest"}
-          </Pill>
-        </div>
-        <h3 className="mt-4 text-xl">
+        {/* A date appears only once an edition is confirmed (Part 1 #13). */}
+        {nextEvent && (
+          <div className="mb-4 flex flex-wrap items-center gap-2 text-xs">
+            <Pill>
+              <CalendarDays aria-hidden="true" className="size-3.5" />
+              {formatDate(nextEvent.startDate)}
+            </Pill>
+            {open && <Pill className="bg-tint-mint text-[#0b6b49]">Registration open</Pill>}
+          </div>
+        )}
+        <h3 className="text-xl">
           <Link href={`/programs/${nextEvent?.slug ?? programme.slug}`} className={clsx(stretched, "focus-visible:outline-none")}>
             {programme.title}
           </Link>
         </h3>
         <p className="mt-2 text-[0.95rem] leading-relaxed">{programme.summary}</p>
         <span className="font-display text-purple-deep mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold">
-          {open ? "Register" : "Explore"}
+          {open ? "Register" : "Register Interest"}
           <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
         </span>
       </div>
+    </article>
+  );
+}
+
+/* ── Programme listing (Programs page: title, short description, Register Interest) ── */
+export function ProgrammeListCard({
+  programme,
+  href,
+  nextEvent,
+}: {
+  programme: ProgrammeListing;
+  href: string;
+  nextEvent?: ProgrammeEvent;
+}) {
+  return (
+    <article className={clsx(cardBase, "p-6")}>
+      {/* Date only when an edition is confirmed (Part 4). */}
+      {nextEvent && (
+        <Pill className="mb-4 self-start">
+          <CalendarDays aria-hidden="true" className="size-3.5" />
+          {formatDate(nextEvent.startDate)}
+        </Pill>
+      )}
+      <h3 className="text-xl leading-snug">{programme.title}</h3>
+      <p className="mt-2 text-[0.95rem] leading-relaxed">{programme.summary}</p>
+      <span className="relative z-20 mt-auto pt-6">
+        <Link
+          href={href}
+          className="bg-brand-button inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-sm font-semibold text-white transition hover:shadow-[var(--shadow-glow)]"
+        >
+          Register Interest
+          <ArrowRight aria-hidden="true" className="size-3.5" />
+        </Link>
+      </span>
     </article>
   );
 }
@@ -188,7 +218,7 @@ export function MentorCard({ mentor }: { mentor: Mentor }) {
 export function ResourceCard({ resource }: { resource: Resource }) {
   const isToolkit = resource.kind === "toolkit";
   const href = isToolkit && resource.download ? resource.download.href : `/resources/${resource.slug}`;
-  const kindLabel = { news: "News", blog: "Blog", toolkit: "Toolkit" }[resource.kind];
+  const kindLabel = { news: "News", blog: "Guide", toolkit: "Template" }[resource.kind];
   return (
     <article className={clsx(cardBase, "p-6")}>
       <div className="flex flex-wrap items-center gap-2 text-xs">

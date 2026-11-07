@@ -22,13 +22,13 @@ export default function SubmitYourIdeaPage() {
           Every Venture Starts with <Highlight>an Idea.</Highlight>
         </>
       }
-      intro="Tell us about a problem you want to solve and how you'd solve it. You don't need a company, a team or a finished plan — just a clear idea."
+      intro="Have a problem you want to solve? Tell us about it. No idea is too small to start."
       steps={[
         "You receive a confirmation email with your reference number.",
         "The ASIF team reviews your idea.",
         "We contact you about the right next step — a programme, mentor session or validation support.",
       ]}
-      time="Takes about 10 minutes · 5 short steps"
+      time="Takes about 10 minutes · 4 short steps"
     >
       <IdeaSubmissionForm />
     </ApplyLayout>

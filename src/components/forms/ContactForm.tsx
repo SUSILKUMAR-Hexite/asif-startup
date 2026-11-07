@@ -4,7 +4,7 @@ import { contactSchema, type ContactInput } from "@/lib/forms/schemas";
 import { iAmAOptions } from "@/lib/forms/options";
 import { ButtonLink } from "@/components/ui/Button";
 import { ChoiceField, ConsentField, TextAreaField, TextField } from "./fields";
-import { FormSuccess } from "./FormFeedback";
+import { FormSuccess, SUCCESS_MESSAGE } from "./FormFeedback";
 import { SimpleForm } from "./SimpleForm";
 
 type IAmA = (typeof iAmAOptions)[number];
@@ -18,11 +18,7 @@ export function ContactForm({ defaultIAmA }: { defaultIAmA?: string }) {
       defaultValues={{ fullName: "", email: "", mobile: "", iAmA: preset, message: "", consent: false as unknown as true }}
       submitLabel="Let's Connect"
       renderSuccess={(reference) => (
-        <FormSuccess
-          title="Message received"
-          reference={reference}
-          message="Thank you for reaching out. We've sent a confirmation to your email and a member of the ASIF team will reply shortly."
-        >
+        <FormSuccess title="Message received" reference={reference} message={SUCCESS_MESSAGE}>
           <ButtonLink href="/programs" variant="outline">
             Explore Our Programs
           </ButtonLink>
@@ -36,7 +32,7 @@ export function ContactForm({ defaultIAmA }: { defaultIAmA?: string }) {
       </div>
       <ChoiceField<ContactInput> name="iAmA" label="I am a" options={iAmAOptions} />
       <TextAreaField<ContactInput> name="message" label="Message" maxLength={2000} rows={5} placeholder="Tell us how we can help" />
-      <ConsentField<ContactInput> purpose="respond to my enquiry" />
+      <ConsentField<ContactInput> />
     </SimpleForm>
   );
 }

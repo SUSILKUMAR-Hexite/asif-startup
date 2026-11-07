@@ -9,12 +9,21 @@
 export const siteConfig = {
   name: "ANNAI Startup & Innovation Foundation",
   shortName: "ASIF",
-  tagline: "Where Ideas Take Flight.",
+  tagline: "Where Ideas Become Innovation.",
   supportingTagline: "Big Ideas. Bold Minds. Real Impact.",
   parentOrganisation: "Annai Group of Institutions",
+  /** Footer brand line (Part 7). */
+  brandLine: "Innovation • Incubation • Entrepreneurship • Research • Technology Development",
   description:
-    "ANNAI Startup & Innovation Foundation (ASIF) is the startup incubator and innovation foundation of the Annai Group of Institutions in Kumbakonam, Thanjavur District — helping students and early-stage founders in Tamil Nadu turn ideas into ventures.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+    "ANNAI Startup & Innovation Foundation (ASIF) is the innovation, incubation, entrepreneurship, research and technology development foundation of the Annai Group of Institutions.",
+  /**
+   * Production domain for canonical URLs and the share image (Part 1 #16). Set NEXT_PUBLIC_SITE_URL to the
+   * custom domain once it is live; on Vercel the project's production domain is used automatically.
+   */
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
+  ).replace(/\/$/, ""),
   locale: "en_IN",
 
   contact: {
@@ -69,30 +78,24 @@ export const fullAddressLine = [
   .filter(Boolean)
   .join(", ");
 
-/** Primary navigation (PDF §5: header menu). */
+/** Main menu (Part 2): the 8 existing pages. */
 export const mainNav = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "What We Do", href: "/what-we-do" },
   { label: "Programs", href: "/programs" },
   { label: "Startups", href: "/startups" },
-  { label: "Mentors", href: "/mentors" },
+  { label: "Mentors & Partners", href: "/mentors" },
   { label: "Resources", href: "/resources" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
+/** The four fixed calls to action used everywhere (Part 1 #11; footer "Get involved", Part 7). */
 export const applyNav = [
   { label: "Submit Your Idea", href: "/submit-your-idea" },
   { label: "Apply for Incubation", href: "/apply-for-incubation" },
   { label: "Become a Mentor", href: "/become-a-mentor" },
-] as const;
-
-/** Footer tag links (PDF §3 row 10). Each points to the page that best represents it. */
-export const tagLinks = [
-  { label: "Ideas", href: "/submit-your-idea" },
-  { label: "Innovation", href: "/what-we-do#innovation-ideation" },
-  { label: "Entrepreneurship", href: "/what-we-do#entrepreneurship-development" },
-  { label: "Impact", href: "/about#focus" },
+  { label: "Partner With ASIF", href: "/partner-with-asif" },
 ] as const;
 
 export const legalNav = [

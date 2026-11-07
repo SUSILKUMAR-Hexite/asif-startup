@@ -1,13 +1,15 @@
 import type { Resource } from "./types";
 
 /**
- * Resources: News, Blog and Toolkits. (Gallery lives in community.ts.)
+ * Resources (Website Copy v2.0, Part 4). Each entry sits in one of the copy's sections (`section`);
+ * the page shows only sections that have content.
  * Guides and toolkits below are original ASIF editorial content (draft for review).
  * News items must be real announcements — the one sample is hidden in production.
  */
 export const resources: Resource[] = [
   {
     slug: "finding-a-problem-worth-solving",
+    section: "How to write a problem statement",
     kind: "blog",
     title: "Finding a Problem Worth Solving",
     excerpt: "Before you design a product, get specific about who is struggling, how often, and what they do about it today.",
@@ -40,43 +42,8 @@ Try this format: "[Who] struggles to [do what] because [why], which costs them [
 A sharp problem statement makes it far easier for mentors to help you, for teammates to align, and for you to tell whether a solution is working. When you are ready, submit your idea to ASIF and we will help you test it.`,
   },
   {
-    slug: "talking-to-your-first-users",
-    kind: "blog",
-    title: "Talking to Your First Users Without Leading Them",
-    excerpt:
-      "Customer interviews only help if people tell you the truth. Here is how to ask questions that don't put words in their mouths.",
-    category: "Validation",
-    date: "2026-10-20",
-    author: "ASIF Team",
-    readingMinutes: 6,
-    body: `Customer interviews are the cheapest way to find out whether an idea is worth pursuing. They are also easy to get wrong. People are polite, and if they can tell you love your idea, many will tell you they love it too.
-
-## Talk about their life, not your idea
-
-Avoid opening with "Would you use an app that…?" Almost everyone says yes to hypothetical questions. Instead ask about what has already happened: "Tell me about the last time you had to…" Past behaviour is far more reliable than future promises.
-
-## Questions that work well
-
-- Walk me through the last time this happened.
-- What did you try? What happened next?
-- What was the hardest part?
-- Have you looked for something to help with this? What did you find?
-- If you could change one thing about it, what would it be?
-
-## Listen for evidence, not compliments
-
-Compliments ("That's a great idea!") feel good but tell you very little. Pay attention instead to specific stories, numbers, frustrations and money already being spent. Note down exact phrases people use — they will help you describe your product later.
-
-## Talk to enough people
-
-Five conversations will show you patterns; fifteen will help you separate a common problem from an unusual one. Keep short notes after each interview and look for what repeats.
-
-## Share what you learn
-
-Bring your interview notes to an ASIF mentor session. Evidence from real users is what turns an idea into something mentors, partners and funders can take seriously.`,
-  },
-  {
     slug: "building-your-first-pitch-deck",
+    section: "Pitch deck guide",
     kind: "blog",
     title: "Building Your First Pitch Deck",
     excerpt: "A good early-stage deck is short, specific and honest about what you know and what you are still testing.",
@@ -108,10 +75,11 @@ Reviewers expect early-stage teams to have open questions. Saying "we have not t
 
 ## Export it properly
 
-Save your deck as a PDF so formatting stays intact, keep it under 10 MB, and name the file with your startup or idea name. Then upload it with your application.`,
+Save your deck as a PDF so formatting stays intact and name the file with your startup or idea name. When you apply for incubation, share a link to it (for example from Google Drive) in the pitch or website link field.`,
   },
   {
     slug: "idea-validation-worksheet",
+    section: "Idea canvas and templates",
     kind: "toolkit",
     title: "Idea Validation Worksheet",
     excerpt: "A one-page worksheet to capture your problem statement, target user, assumptions and the evidence you have gathered.",
@@ -125,9 +93,10 @@ Save your deck as a PDF so formatting stays intact, keep it under 10 MB, and nam
   },
   {
     slug: "pitch-deck-checklist",
+    section: "Idea canvas and templates",
     kind: "toolkit",
     title: "Pitch Deck Checklist",
-    excerpt: "Check your deck against the slides reviewers look for before you upload it with an ASIF application.",
+    excerpt: "Check your deck against the slides reviewers look for before you share it with an ASIF application.",
     category: "Pitching",
     date: "2026-10-20",
     download: {

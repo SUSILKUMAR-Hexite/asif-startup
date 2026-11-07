@@ -10,6 +10,7 @@ import {
   handleIncubation,
   handleMentor,
   handleNewsletter,
+  handlePartner,
   SubmissionError,
 } from "@/lib/server/submissions";
 
@@ -19,6 +20,7 @@ const handlers = {
   idea: handleIdea,
   incubation: handleIncubation,
   mentor: handleMentor,
+  partner: handlePartner,
   event: handleEvent,
   contact: handleContact,
   newsletter: handleNewsletter,
@@ -27,7 +29,7 @@ const handlers = {
 const json = (body: FormResponse, status = 200) => NextResponse.json(body, { status });
 
 /**
- * POST /api/forms/{idea|incubation|mentor|event|contact|newsletter}
+ * POST /api/forms/{idea|incubation|mentor|partner|event|contact|newsletter}
  * Body: multipart/form-data with `payload` (JSON string) and optional `pitchDeck` file.
  */
 export async function POST(req: NextRequest, ctx: RouteContext<"/api/forms/[form]">) {

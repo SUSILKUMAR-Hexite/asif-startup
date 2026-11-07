@@ -56,7 +56,11 @@ export function SiteHeader() {
         )}
       >
         <div className="container-site flex h-[72px] items-center justify-between gap-2 min-[360px]:gap-4 md:h-20">
-          <Logo priority variant={onDark ? "white" : "color"} className="w-[100px] min-[360px]:w-[118px] sm:w-[136px] md:w-[150px]" />
+          <Logo
+            priority
+            variant={onDark ? "white" : "color"}
+            className="w-[100px] min-[360px]:w-[118px] sm:w-[136px] md:w-[150px] xl:w-[124px] 2xl:w-[150px]"
+          />
 
           <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex items-center gap-1">
@@ -68,7 +72,7 @@ export function SiteHeader() {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className={clsx(
-                        "group font-display relative rounded-full px-3.5 py-2 text-[0.94rem] font-medium transition-colors duration-200",
+                        "group font-display relative rounded-full px-2 py-2 text-[0.88rem] font-medium whitespace-nowrap transition-colors duration-200 2xl:px-3 2xl:text-[0.94rem]",
                         onDark
                           ? active
                             ? "text-white"
@@ -82,7 +86,7 @@ export function SiteHeader() {
                       <span
                         aria-hidden="true"
                         className={clsx(
-                          "bg-brand absolute inset-x-3.5 -bottom-0.5 h-[2px] origin-left rounded-full transition-transform duration-300 ease-[var(--ease-out-soft)]",
+                          "bg-brand absolute inset-x-2 -bottom-0.5 h-[2px] origin-left rounded-full transition-transform duration-300 ease-[var(--ease-out-soft)] 2xl:inset-x-3",
                           active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                         )}
                       />
@@ -94,11 +98,21 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-1.5 min-[360px]:gap-2">
+            {/* Secondary button (Part 2): shown with the full menu (≥1280px); below that it is in the mobile menu. */}
+            <ButtonLink
+              href="/apply-for-incubation"
+              size="sm"
+              variant={onDark ? "outlineLight" : "outline"}
+              className="max-xl:hidden sm:h-11 sm:px-4 2xl:px-5"
+              arrow={false}
+            >
+              Apply for Incubation
+            </ButtonLink>
             <ButtonLink
               href="/submit-your-idea"
               size="sm"
               variant={onDark ? "white" : "gradient"}
-              className="px-3 text-[0.8rem] min-[360px]:px-4 min-[360px]:text-sm sm:h-11 sm:px-5"
+              className="px-3 text-[0.8rem] min-[360px]:px-4 min-[360px]:text-sm sm:h-11 sm:px-5 xl:px-4 2xl:px-5"
               arrow={false}
             >
               Submit Your Idea

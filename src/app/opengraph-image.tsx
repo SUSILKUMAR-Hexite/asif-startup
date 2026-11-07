@@ -29,7 +29,7 @@ export default async function OpengraphImage() {
       <div style={{ display: "flex", flexDirection: "column" }}>
         <img src={src} width={520} height={189} alt="" />
         <div style={{ display: "flex", marginTop: 44, fontSize: 76, fontWeight: 800, color: "#0B1B3F", letterSpacing: -2 }}>
-          Where Ideas Take Flight.
+          Where Ideas Become Innovation.
         </div>
         <div style={{ display: "flex", marginTop: 12, fontSize: 34, color: "#4a5675" }}>Big Ideas. Bold Minds. Real Impact.</div>
       </div>

@@ -116,7 +116,7 @@ export function MobileNavigation({ open, onClose, pathname }: Props) {
             </nav>
 
             <div className="border-line mt-auto space-y-3 border-t p-5">
-              <p className="font-display text-muted text-xs font-semibold tracking-[0.2em] uppercase">Apply</p>
+              <p className="font-display text-muted text-xs font-semibold tracking-[0.2em] uppercase">Get involved</p>
               {applyNav.slice(1).map((item) => (
                 <Link
                   key={item.href}

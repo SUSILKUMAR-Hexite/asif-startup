@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CalendarDays, CheckCircle2, Clock, MapPin, Mic, Users } from "lucide-react";
+import { CalendarDays, CheckCircle2, Clock, MapPin, Users } from "lucide-react";
 import { programmeTypeLabel } from "@/content/programmes";
 import type { Programme, ProgrammeEvent } from "@/content/types";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { CTASection } from "@/components/layout/CTASection";
 import { EventCard } from "@/components/content/cards";
 import { EventRegistrationForm } from "@/components/forms/EventRegistrationForm";
+import { CalendarBanner } from "@/components/content/CalendarBanner";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { SectionLabel } from "@/components/ui/SectionHeading";
-import { EmptyState, PendingNote, Pill, SampleBadge } from "@/components/ui/primitives";
+import { PendingNote, Pill, SampleBadge } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/motion";
 import { getEvent, getEvents, getEventsForProgramme, getProgramme, getProgrammes, isUpcoming } from "@/lib/content";
 import { JsonLd, buildMetadata, eventSchema } from "@/lib/seo";
@@ -84,28 +85,31 @@ export default async function ProgramDetailPage({ params }: PageProps<"/programs
               </div>
               <h1 className="mt-4 text-4xl leading-[1.08] sm:text-5xl lg:text-[3.4rem]">{title}</h1>
               <p className="text-body mt-5 max-w-2xl text-lg">{event?.summary ?? programme.summary}</p>
-              <dl className="mt-8 grid gap-3 sm:grid-cols-2">
-                <div className="border-line relative rounded-2xl border bg-white py-3 pr-4 pl-12">
-                  <dt className="text-muted text-xs tracking-wider uppercase">
-                    <CalendarDays aria-hidden="true" className="icon-gradient absolute top-1/2 left-4 size-5 -translate-y-1/2" />
-                    Date
-                  </dt>
-                  <dd className="text-navy font-medium">
-                    {event
-                      ? `${formatDate(event.startDate)}${event.endDate ? ` – ${formatDate(event.endDate)}` : ""}`
-                      : related[0]
-                        ? `Next: ${formatDate(related[0].startDate)}`
-                        : "To be announced"}
-                  </dd>
-                </div>
-                <div className="border-line relative rounded-2xl border bg-white py-3 pr-4 pl-12">
-                  <dt className="text-muted text-xs tracking-wider uppercase">
-                    <MapPin aria-hidden="true" className="icon-gradient absolute top-1/2 left-4 size-5 -translate-y-1/2" />
-                    Venue
-                  </dt>
-                  <dd className="text-navy font-medium">{event?.venue ?? "Announced with each edition"}</dd>
-                </div>
-              </dl>
+              {/* Date and venue appear only once an edition is confirmed (Part 1 #13). */}
+              {event || related[0] ? (
+                <dl className="mt-8 grid gap-3 sm:grid-cols-2">
+                  <div className="border-line relative rounded-2xl border bg-white py-3 pr-4 pl-12">
+                    <dt className="text-muted text-xs tracking-wider uppercase">
+                      <CalendarDays aria-hidden="true" className="icon-gradient absolute top-1/2 left-4 size-5 -translate-y-1/2" />
+                      Date
+                    </dt>
+                    <dd className="text-navy font-medium">
+                      {event
+                        ? `${formatDate(event.startDate)}${event.endDate ? ` – ${formatDate(event.endDate)}` : ""}`
+                        : `Next: ${formatDate(related[0].startDate)}`}
+                    </dd>
+                  </div>
+                  <div className="border-line relative rounded-2xl border bg-white py-3 pr-4 pl-12">
+                    <dt className="text-muted text-xs tracking-wider uppercase">
+                      <MapPin aria-hidden="true" className="icon-gradient absolute top-1/2 left-4 size-5 -translate-y-1/2" />
+                      Venue
+                    </dt>
+                    <dd className="text-navy font-medium">{event?.venue ?? related[0].venue}</dd>
+                  </div>
+                </dl>
+              ) : (
+                <CalendarBanner className="mt-8" />
+              )}
               <div className="mt-6 flex flex-wrap gap-2">
                 <Pill className={registrationOpen ? "bg-tint-mint text-[#0b6b49]" : "bg-tint-peach text-orange-deep"}>
                   {event
@@ -170,11 +174,11 @@ export default async function ProgramDetailPage({ params }: PageProps<"/programs
           </section>
 
           {/* Agenda */}
-          <section aria-labelledby="agenda-heading">
-            <h2 id="agenda-heading" className="text-3xl">
-              Agenda
-            </h2>
-            {event && event.agenda.length > 0 ? (
+          {event && event.agenda.length > 0 && (
+            <section aria-labelledby="agenda-heading">
+              <h2 id="agenda-heading" className="text-3xl">
+                Agenda
+              </h2>
               <ol className="border-line relative mt-6 space-y-4 border-l-2 pl-6">
                 {event.agenda.map((a) => (
                   <li key={`${a.time}-${a.title}`} className="relative">
@@ -188,17 +192,15 @@ export default async function ProgramDetailPage({ params }: PageProps<"/programs
                   </li>
                 ))}
               </ol>
-            ) : (
-              <PendingNote className="mt-5">The detailed agenda is published with each edition once it is confirmed.</PendingNote>
-            )}
-          </section>
+            </section>
+          )}
 
           {/* Speakers */}
-          <section aria-labelledby="speakers-heading">
-            <h2 id="speakers-heading" className="text-3xl">
-              Speakers
-            </h2>
-            {event && event.speakers.length > 0 ? (
+          {event && event.speakers.length > 0 && (
+            <section aria-labelledby="speakers-heading">
+              <h2 id="speakers-heading" className="text-3xl">
+                Speakers
+              </h2>
               <ul className="mt-6 grid gap-4 sm:grid-cols-2">
                 {event.speakers.map((s) => (
                   <li key={s.name} className="border-line flex items-center gap-4 rounded-2xl border bg-white p-4">
@@ -216,16 +218,8 @@ export default async function ProgramDetailPage({ params }: PageProps<"/programs
                   </li>
                 ))}
               </ul>
-            ) : (
-              <EmptyState
-                className="mt-6 !py-8"
-                icon={<Mic aria-hidden="true" className="icon-gradient size-7" />}
-                title="Speakers to be announced"
-              >
-                Speakers and mentors are confirmed and listed here closer to each edition.
-              </EmptyState>
-            )}
-          </section>
+            </section>
+          )}
 
           {related.length > 0 && (
             <section aria-labelledby="related-heading">
@@ -253,12 +247,12 @@ export default async function ProgramDetailPage({ params }: PageProps<"/programs
             >
               <SectionLabel>{event ? "Registration" : "Register interest"}</SectionLabel>
               <h2 id="register-heading" className="mt-3 text-2xl">
-                {event ? `Register for ${event.title}` : `Join the next ${programme.title}`}
+                {event ? `Register for ${event.title}` : "Register Interest"}
               </h2>
               <p className="text-body mt-2">
                 {event
                   ? "Reserve your place — you'll receive a confirmation email straight away."
-                  : "Dates are announced per edition. Register now and we'll email you as soon as registration opens."}
+                  : "Register your interest to hear first."}
               </p>
               <div className="mt-6">
                 {registrationOpen ? (

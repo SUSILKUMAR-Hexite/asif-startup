@@ -10,13 +10,23 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 export const scenes = [
   {
     src: "/images/students-celebrating.webp",
-    label: "Ideate",
-    caption: "Shape a first idea with your team",
+    label: "Discover",
+    caption: "Find a real-world problem worth solving.",
     position: "object-[60%_center]",
   },
-  { src: "/images/incubation-space.webp", label: "Incubate", caption: "Build with workspace and milestones", position: "object-center" },
-  { src: "/images/mentoring-session.webp", label: "Mentor", caption: "Learn from people who've built", position: "object-[65%_center]" },
-  { src: "/images/demo-day.webp", label: "Launch", caption: "Pitch to partners on demo day", position: "object-center" },
+  {
+    src: "/images/incubation-space.webp",
+    label: "Build",
+    caption: "Build a working proof of concept or prototype.",
+    position: "object-center",
+  },
+  {
+    src: "/images/mentoring-session.webp",
+    label: "Grow",
+    caption: "Mentoring, workspace, business model and market support.",
+    position: "object-[65%_center]",
+  },
+  { src: "/images/demo-day.webp", label: "Launch", caption: "Start the venture, product or service.", position: "object-center" },
 ];
 
 const DURATION = 6000;
@@ -125,6 +135,11 @@ export function HeroScenes({ children }: { children: ReactNode }) {
             {scenes[active].caption}
           </p>
         </div>
+
+        {/* Image overlay line (Part 3 H1) on phones; the rotating badge carries it from tablet width up */}
+        <p className="font-display relative z-10 -mb-4 text-[0.7rem] font-semibold tracking-[0.08em] whitespace-nowrap text-white/75 uppercase md:hidden">
+          Building • Testing • Creating • Innovating
+        </p>
 
         {/* mobile: compact progress dashes */}
         <div className="relative z-10 flex gap-1.5 lg:hidden" aria-hidden="true">

@@ -7,6 +7,8 @@ export const absoluteUrl = (path = "/") => `${siteConfig.url}${path === "/" ? ""
 
 type MetaInput = {
   title: string;
+  /** Use `title` as the full page title, without the " | ASIF" suffix (the Part 6 titles already include it). */
+  absoluteTitle?: boolean;
   description: string;
   path: string;
   /** Exclude from search (e.g. form confirmation, admin) */
@@ -15,23 +17,24 @@ type MetaInput = {
 };
 
 /** Builds unique title / description / canonical / Open Graph / robots for a page. */
-export function buildMetadata({ title, description, path, noIndex, ogType = "website" }: MetaInput): Metadata {
+export function buildMetadata({ title, absoluteTitle, description, path, noIndex, ogType = "website" }: MetaInput): Metadata {
   const url = absoluteUrl(path);
+  const shareTitle = absoluteTitle ? title : `${title} | ${siteConfig.shortName}`;
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
     openGraph: {
       type: ogType,
       url,
-      title: `${title} | ${siteConfig.shortName}`,
+      title: shareTitle,
       description,
       siteName: siteConfig.name,
       locale: siteConfig.locale,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | ${siteConfig.shortName}`,
+      title: shareTitle,
       description,
     },
     robots: noIndex ? { index: false, follow: true } : { index: true, follow: true },

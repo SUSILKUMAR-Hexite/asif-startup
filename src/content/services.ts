@@ -1,173 +1,125 @@
-import type { Pillar, Service } from "./types";
+import type { IconName, Service } from "./types";
 
 /**
- * The six ASIF services (PDF §3 row 5 and §4 "What We Do").
- * Copy is original draft text for ASIF review — see CONTENT-NEEDED.md.
+ * The eight ASIF pillars, word for word from Website Copy v2.0:
+ * `summary` = Part 3 H4 (homepage card), `description` / `audience` / `benefit` = Part 4 "What We Do".
+ * Wording rules: no facility claims; funding is facilitation only, never a promise.
  */
 export const services: Service[] = [
   {
     slug: "innovation-ideation",
+    number: "01",
     title: "Innovation & Ideation",
     icon: "lightbulb",
     tint: "lavender",
-    summary: "Structured sessions that help you move from a vague hunch to a clearly defined problem worth solving.",
-    audience: "Students and first-time innovators from any department",
-    benefit: "A sharper problem statement and the confidence to pitch it",
-    overview:
-      "Most strong ventures start with a well-understood problem rather than a clever product. Our ideation track gives students a repeatable way to spot problems in classrooms, farms, clinics and local businesses around them, question them properly and shape them into ideas that can be tested.",
-    whatYouGet: [
-      "Problem-discovery and design-thinking workshops",
-      "Guided feedback on your problem statement and target user",
-      "Access to innovation challenges and hackathons run by ASIF",
-      "A pathway to submit your idea for validation support",
-    ],
-    eligibility: [
-      "Open to students of the Annai Group of Institutions",
-      "No prior startup experience or team required",
-      "Individuals and teams of up to five members can participate",
-    ],
+    summary: "Problem identification, idea generation, validation and innovation awareness.",
+    description: "Structured sessions that move you from a vague hunch to a clearly defined problem worth solving.",
+    audience: "Students, faculty and first-time innovators from any department.",
+    benefit: "A sharper problem statement and the confidence to pitch it.",
     cta: { label: "Submit Your Idea", href: "/submit-your-idea" },
   },
   {
     slug: "startup-incubation",
-    title: "Startup Incubation",
+    number: "02",
+    title: "Incubation & Startup Development",
     icon: "rocket",
     tint: "peach",
-    summary: "A supported home for early-stage ventures — workspace, guidance and a clear plan for the months ahead.",
-    audience: "Early-stage founders with a validated idea or working prototype",
-    benefit: "Focused support to reach your next milestone faster",
-    overview:
-      "Incubation at ASIF is built for founders who have moved past the idea stage and need structure to keep momentum. Each incubated team works towards agreed milestones with regular reviews, so progress is measured in customers, prototypes and evidence rather than slide decks.",
-    whatYouGet: [
-      "Shared incubation workspace on campus",
-      "Milestone planning and periodic progress reviews",
-      "Introductions to mentors aligned with your sector",
-      "Guidance on company registration, compliance and funding readiness",
-    ],
-    eligibility: [
-      "Student, alumni or early-stage founding teams",
-      "A validated problem with an early prototype, pilot or clear build plan",
-      "At least one founder able to commit regular time to the venture",
-    ],
+    summary: "Pre-incubation, incubation, acceleration, business planning and startup development.",
+    description: "A supported home for early-stage ventures with guidance and a clear plan for the months ahead.",
+    audience: "Early-stage founders with a validated idea or working prototype.",
+    benefit: "Focused support to reach your next milestone faster.",
     cta: { label: "Apply for Incubation", href: "/apply-for-incubation" },
   },
   {
-    slug: "mentorship-networking",
-    title: "Mentorship & Networking",
-    icon: "users",
+    slug: "research-prototyping",
+    number: "03",
+    title: "Research, Prototyping & Technology Development",
+    icon: "microscope",
     tint: "mint",
-    summary: "Honest, practical advice from people who have built, scaled or invested in ventures.",
-    audience: "Student innovators and incubated founders",
-    benefit: "Faster decisions, fewer avoidable mistakes",
-    overview:
-      "A good mentor saves a founder months. ASIF connects teams with practitioners from industry, academia and the startup community for one-to-one guidance, office hours and peer circles where founders learn from one another's progress and setbacks.",
-    whatYouGet: [
-      "One-to-one mentor sessions matched to your stage and sector",
-      "Office hours on product, go-to-market, finance and legal topics",
-      "Founder peer circles and community meet-ups",
-      "Warm introductions to the wider ASIF network",
-    ],
-    eligibility: ["Teams enrolled in an ASIF programme or incubation", "Clear questions or goals for each mentoring session"],
-    cta: { label: "Become a Mentor", href: "/become-a-mentor" },
-  },
-  {
-    slug: "prototyping-product-development",
-    title: "Prototyping & Product Development",
-    icon: "cpu",
-    tint: "blue",
-    summary: "Turn sketches into something people can hold, click or test — and learn from real users early.",
-    audience: "Teams ready to build a first version of their product",
-    benefit: "A working prototype and real user feedback",
-    overview:
-      "An idea becomes far more convincing when users can try it. Our prototyping support helps teams decide what to build first, use institutional labs and tools to build it, and run small tests that show whether the product actually solves the problem.",
-    whatYouGet: [
-      "Guidance on scoping a minimum viable product",
-      "Access to institutional labs and equipment, subject to availability",
-      "Technical reviews with faculty and industry mentors",
-      "Support planning user tests and pilots",
-    ],
-    eligibility: ["Teams with a defined problem and proposed solution", "A prototype plan reviewed by the ASIF team"],
+    summary: "Research, experimentation, proof of concept, hardware and software prototyping.",
+    description: "Turn sketches into something people can hold, click or test, and learn from real users early.",
+    audience: "Students, faculty and researchers ready to build a first version.",
+    benefit: "A working prototype or proof of concept and real user feedback.",
     cta: { label: "Submit Your Idea", href: "/submit-your-idea" },
   },
   {
     slug: "entrepreneurship-development",
-    title: "Entrepreneurship Development",
+    number: "04",
+    title: "Entrepreneurship & Skill Development",
     icon: "graduation",
+    tint: "blue",
+    summary: "Workshops, bootcamps, technical training, business skills and employability.",
+    description: "Workshops and bootcamps on the everyday skills founders need, from customer interviews to cash flow.",
+    audience: "Students and aspiring founders.",
+    benefit: "Practical founder and employability skills you can apply immediately.",
+    cta: { label: "Submit Your Idea", href: "/submit-your-idea" },
+  },
+  {
+    slug: "ipr-technology-transfer",
+    number: "05",
+    title: "IPR & Technology Transfer",
+    icon: "fileBadge",
     tint: "lavender",
-    summary: "Bootcamps and workshops that build the everyday skills founders need — from customer interviews to cash flow.",
-    audience: "Students exploring entrepreneurship as a career path",
-    benefit: "Practical founder skills you can apply immediately",
-    overview:
-      "Entrepreneurship can be learned. Our development programmes cover the practical side of starting up — talking to customers, pricing, basic finance, pitching and building a team — through hands-on sessions rather than lectures, so participants leave with skills they can use the following week.",
-    whatYouGet: [
-      "Startup bootcamps and skill-building workshops",
-      "Founder talks with entrepreneurs and practitioners",
-      "Pitch practice with structured feedback",
-      "Toolkits and templates to keep using after each session",
-    ],
-    eligibility: [
-      "Open to all students, regardless of discipline",
-      "Some advanced workshops may require completion of a foundation session",
-    ],
-    cta: { label: "Explore Our Programs", href: "/programs" },
+    summary: "Awareness and guidance on patents, trademarks, copyright, designs and licensing.",
+    description: "Awareness and guidance on protecting and commercialising original work.",
+    audience: "Innovators, researchers and faculty with original work.",
+    benefit: "Clarity on patents, trademarks, copyright, designs and licensing options.",
+    cta: { label: "Submit Your Idea", href: "/submit-your-idea" },
+  },
+  {
+    slug: "funding-facilitation",
+    number: "06",
+    title: "Funding & Grant Facilitation",
+    icon: "coins",
+    tint: "peach",
+    summary: "Awareness of government schemes, CSR and grants, with proposal support.",
+    description:
+      "Awareness of eligible government schemes, CSR and grants, with proposal support. Funding depends on each scheme and is not guaranteed.",
+    audience: "Eligible ventures and project teams.",
+    benefit: "Know what is available and prepare stronger proposals.",
+    cta: { label: "Apply for Incubation", href: "/apply-for-incubation" },
   },
   {
     slug: "industry-collaboration",
-    title: "Industry Collaboration",
+    number: "07",
+    title: "Industry & Institutional Collaboration",
     icon: "handshake",
-    tint: "peach",
-    summary: "Bringing real industry problems, pilots and expertise into the innovation process.",
-    audience: "Industry partners, institutions, funders and the startups they work with",
-    benefit: "Real-world problems and routes to market",
-    overview:
-      "Some of the best startup ideas come from problems industry already knows it has. ASIF works with companies, institutions and funders to frame challenge statements, host pilots and give student teams exposure to how products are bought and used in the real world.",
-    whatYouGet: [
-      "Industry-sponsored challenge statements and hackathons",
-      "Pilot and proof-of-concept opportunities for startups",
-      "Guest sessions and site visits with partner organisations",
-      "Collaboration on research-led innovation",
-    ],
-    eligibility: ["Organisations interested in partnering with ASIF", "Startups whose solution fits a partner's challenge or pilot"],
-    cta: { label: "Partner with Us", href: "/contact?enquiry=Partner" },
+    tint: "mint",
+    summary: "Industry partnerships, academic collaboration, R&D and corporate innovation.",
+    description: "Bringing real industry problems, pilots and expertise into the innovation process.",
+    audience: "Industries, MSMEs, institutions and research organisations.",
+    benefit: "Real-world problems and routes to market.",
+    cta: { label: "Partner With ASIF", href: "/partner-with-asif" },
+  },
+  {
+    slug: "deep-tech-social-innovation",
+    number: "08",
+    title: "Deep-Tech & Social Innovation",
+    icon: "sprout",
+    tint: "blue",
+    summary: "Emerging technology and community-focused innovation, from AI to rural solutions.",
+    description:
+      "Support for emerging technology and community-focused ideas, from AI and IoT to agritech, healthcare and rural innovation.",
+    audience: "Teams working on emerging technology or community problems.",
+    benefit: "Domain guidance and a path from a local problem to a scalable solution.",
+    cta: { label: "Submit Your Idea", href: "/submit-your-idea" },
   },
 ];
 
 export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug);
 
-/** Pillar strip (PDF §3 row 3). Each icon links to its service. */
-export const pillars: Pillar[] = [
-  { title: "Ideation & Innovation", icon: "lightbulb", href: "/what-we-do#innovation-ideation" },
-  { title: "Incubation & Support", icon: "rocket", href: "/what-we-do#startup-incubation" },
-  { title: "Mentorship & Networking", icon: "users", href: "/what-we-do#mentorship-networking" },
-  { title: "Industry Collaboration", icon: "handshake", href: "/what-we-do#industry-collaboration" },
-  { title: "Entrepreneurship Development", icon: "graduation", href: "/what-we-do#entrepreneurship-development" },
-  { title: "Real World Impact", icon: "globe", href: "/about#focus" },
+export type JourneyPhase = "Discover" | "Build" | "Grow" | "Launch";
+
+/** Innovation Journey (Part 3 H5): eight steps grouped into four phases. */
+export const journey: { phase: JourneyPhase; step: string; title: string; text: string; icon: IconName }[] = [
+  { phase: "Discover", step: "01", title: "Identify", text: "Find a real-world problem worth solving.", icon: "search" },
+  { phase: "Discover", step: "02", title: "Ideate", text: "Generate and shape innovative solutions.", icon: "lightbulb" },
+  { phase: "Build", step: "03", title: "Validate", text: "Test the problem, the users and the solution.", icon: "check" },
+  { phase: "Build", step: "04", title: "Prototype", text: "Build a working proof of concept or prototype.", icon: "wrench" },
+  { phase: "Grow", step: "05", title: "Incubate", text: "Mentoring, workspace, business model and market support.", icon: "rocket" },
+  { phase: "Grow", step: "06", title: "Fund", text: "Grant awareness, seed funding guidance and investor readiness.", icon: "coins" },
+  { phase: "Launch", step: "07", title: "Launch", text: "Start the venture, product or service.", icon: "trophy" },
+  { phase: "Launch", step: "08", title: "Scale", text: "Market access, industry collaboration and growth.", icon: "globe" },
 ];
 
-/** Innovation journey (PDF §3 row 6). */
-export const journey = [
-  {
-    step: "01",
-    title: "Ideate",
-    text: "Spot a real problem, understand who faces it and shape a first idea for solving it.",
-    icon: "lightbulb",
-  },
-  {
-    step: "02",
-    title: "Validate",
-    text: "Test your assumptions with real users, refine the solution and gather evidence it works.",
-    icon: "search",
-  },
-  {
-    step: "03",
-    title: "Incubate",
-    text: "Build with workspace, mentors and milestones that keep your venture moving forward.",
-    icon: "rocket",
-  },
-  {
-    step: "04",
-    title: "Launch",
-    text: "Take the product to market, find your first customers and prepare for funding.",
-    icon: "trophy",
-  },
-] as const;
+export const journeyPhases: JourneyPhase[] = ["Discover", "Build", "Grow", "Launch"];

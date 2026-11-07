@@ -19,27 +19,27 @@ export type Tint = "blue" | "peach" | "mint" | "lavender";
 /** Marks demo entries. Sample content is only rendered when SHOW_SAMPLE_CONTENT is on. */
 type Sampleable = { isSample?: boolean };
 
+/** One of the eight ASIF pillars (Website Copy v2.0, Part 3 H4 and Part 4 "What We Do"). */
 export type Service = {
   slug: string;
+  number: string;
   title: string;
   icon: IconName;
   tint: Tint;
+  /** Homepage card line (Part 3 H4). */
   summary: string;
+  /** What We Do page description (Part 4). */
+  description: string;
   audience: string;
   benefit: string;
-  overview: string;
-  whatYouGet: string[];
-  eligibility: string[];
   cta: { label: string; href: string };
 };
 
-export type Pillar = {
-  title: string;
-  icon: IconName;
-  href: string;
-};
-
+/** The four programmes that have their own subpage (Part 2: "Programs (+ 4 subpages)"). */
 export type ProgrammeType = "innovation-challenges" | "startup-bootcamps" | "founder-talks-mentorship" | "startup-showcases-demo-days";
+
+/** A programme listed on the Programs page without its own subpage. */
+export type ProgrammeListing = { slug: string; title: string; summary: string };
 
 export type Speaker = {
   name: string;
@@ -117,9 +117,22 @@ export type Person = Sampleable & {
 
 export type ResourceKind = "news" | "blog" | "toolkit";
 
+/** Resources page sections (Website Copy v2.0, Part 4), in the copy's order. Only sections with content are shown. */
+export const resourceSections = [
+  "Idea canvas and templates",
+  "How to write a problem statement",
+  "Pitch deck guide",
+  "Funding schemes overview",
+  "IPR basics",
+  "FAQs",
+] as const;
+export type ResourceSection = (typeof resourceSections)[number];
+
 export type Resource = Sampleable & {
   slug: string;
   kind: ResourceKind;
+  /** Which Resources page section this belongs to (Part 4). */
+  section?: ResourceSection;
   title: string;
   excerpt: string;
   category: string;
@@ -158,7 +171,16 @@ export type Partner = Sampleable & {
   href?: string;
 };
 
-export type ImpactMetric = { label: string; value: number | null; suffix?: string };
+/** Student Innovation Wall entry (Part 3 H13). Publish only with the team's consent and an honest stage label. */
+export type InnovationProject = {
+  /** Set to true only once the team has agreed and the stage label is honest. Unconfirmed entries are never shown. */
+  confirmed: boolean;
+  name: string;
+  problem: string;
+  solution: string;
+  technology: string;
+  stage: "Idea" | "Validation" | "Prototype" | "Incubation" | "Startup";
+};
 
 /** Icon names map to lucide-react components in components/ui/Icon.tsx */
 export type IconName =
@@ -180,4 +202,21 @@ export type IconName =
   | "presentation"
   | "search"
   | "check"
-  | "heart";
+  | "heart"
+  | "microscope"
+  | "sprout"
+  | "brain"
+  | "shield"
+  | "wifi"
+  | "bot"
+  | "drone"
+  | "satellite"
+  | "atom"
+  | "wheat"
+  | "heartPulse"
+  | "leaf"
+  | "sun"
+  | "cog"
+  | "coins"
+  | "fileBadge"
+  | "wrench";

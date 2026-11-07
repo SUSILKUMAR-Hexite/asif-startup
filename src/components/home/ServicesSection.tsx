@@ -6,7 +6,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
 
 export function ServicesSection() {
   return (
-    <section aria-labelledby="services-heading" className="section-y bg-canvas relative">
+    <section aria-labelledby="services-heading" className="section-y relative">
       <div
         aria-hidden="true"
         className="dot-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)] opacity-40"
@@ -18,10 +18,10 @@ export function ServicesSection() {
             label="What We Do"
             title={
               <>
-                Your Idea. <Highlight>Our Ecosystem.</Highlight>
+                One Foundation. <Highlight>Eight Ways to Grow Your Idea.</Highlight>
               </>
             }
-            intro="Six connected services take you from the first spark of an idea to a venture that is ready for customers, partners and funding."
+            intro="Eight connected pillars take you from the first spark of an idea to a venture ready for customers, partners and funding."
           />
           <Reveal className="shrink-0">
             <ButtonLink href="/what-we-do" variant="outline">
@@ -30,7 +30,7 @@ export function ServicesSection() {
           </Reveal>
         </div>
 
-        <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s) => (
             <StaggerItem key={s.slug}>
               <ServiceCard service={s} />

@@ -28,8 +28,10 @@ model IdeaSubmission {
   problem      String
   solution     String
   stage        String
-  teamSize     String
-  sector       String
+  yearOfStudy  String?
+  teamMembers  String?
+  teamSize     String? // no longer collected (Website Copy v2.0, Part 5); kept for older records
+  sector       String? // no longer collected; kept for older records
   pitchDeckKey String?
   pitchDeckName String?
   consentAt    DateTime
@@ -48,23 +50,23 @@ model IncubationApplication {
   startupName    String
   website        String?
   sector         String
-  location       String
-  description    String
-  registration   String
+  location       String? // no longer collected (Part 5); kept for older records
+  description    String // "Problem and solution"
+  registration   String? // no longer collected; kept for older records
   founderName    String
   founderEmail   String
   founderMobile  String
-  founderRole    String
+  founderRole    String? // no longer collected; kept for older records
   institution    String?
   coFounders     String?
   teamSize       String
   stage          String
-  revenueStatus  String
+  revenueStatus  String? // no longer collected; kept for older records
   traction       String
   supportNeeded  String // comma-separated list
   supportDetails String?
-  pitchDeckKey   String
-  pitchDeckName  String
+  pitchDeckKey   String? // no upload in Part 5 (a pitch or website link is asked for instead); kept for older records
+  pitchDeckName  String?
   consentAt      DateTime
   ipHash         String?
   notes          String?
@@ -85,7 +87,7 @@ model MentorApplication {
   designation       String
   expertise         String // comma-separated list
   experience        String
-  experienceSummary String
+  experienceSummary String? // no longer collected (Part 5); kept for older records
   linkedin          String
   availability      String
   consentAt         DateTime
@@ -129,6 +131,27 @@ model ContactEnquiry {
   consentAt DateTime
   ipHash    String?
   notes     String?
+
+  @@index([status, createdAt])
+}
+
+/// Partner With ASIF (Website Copy v2.0, Part 5)
+model PartnerEnquiry {
+  id               String   @id @default(cuid())
+  reference        String   @unique
+  status           String   @default("new")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  organisation     String
+  organisationType String
+  contactPerson    String
+  email            String
+  phone            String
+  areas            String // comma-separated list
+  message          String
+  consentAt        DateTime
+  ipHash           String?
+  notes            String?
 
   @@index([status, createdAt])
 }

@@ -15,12 +15,11 @@ export const sectorOptions = [
   "Other",
 ] as const;
 
-export const ideaStageOptions = [
-  "Just an idea",
-  "Problem validated with users",
-  "Prototype in progress",
-  "Working prototype / MVP",
-] as const;
+/** Submit Your Idea stage (Part 5): Idea, Validation, Prototype. */
+export const ideaStageOptions = ["Idea", "Validation", "Prototype"] as const;
+
+/** Submit Your Idea "year". */
+export const yearOfStudyOptions = ["1st year", "2nd year", "3rd year", "4th year", "5th year", "Postgraduate", "Faculty", "Other"] as const;
 
 export const startupStageOptions = ["Ideation", "Validation", "Prototype / MVP", "Early Traction", "Growth"] as const;
 
@@ -37,8 +36,8 @@ export const revenueStatusOptions = ["Pre-revenue", "Pilots / paid trials", "Rec
 export const supportOptions = [
   "Incubation workspace",
   "Mentorship",
-  "Prototyping & lab access",
-  "Funding & investor readiness",
+  "Prototyping support",
+  "Funding guidance & investor readiness",
   "Legal & compliance",
   "Market access & pilots",
   "Technical guidance",
@@ -64,6 +63,21 @@ export const availabilityOptions = [
   "3–5 hours a month",
   "For specific events / demo days",
   "Flexible — discuss with ASIF",
+] as const;
+
+/** Partner With ASIF type (Part 5): institution, industry, government, research, other. */
+export const partnerTypeOptions = ["Institution", "Industry", "Government", "Research", "Other"] as const;
+
+/** Partner With ASIF "area of collaboration" (the Part 3 H9 items, plus Other). */
+export const collaborationOptions = [
+  "Industry Problem Statements",
+  "Sponsored Projects",
+  "R&D Collaboration",
+  "Corporate Innovation",
+  "Hackathons",
+  "PoC Validation",
+  "Market Assessment",
+  "Other",
 ] as const;
 
 /** Upload rules shared by the browser check and the server check. */

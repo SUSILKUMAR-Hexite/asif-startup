@@ -154,6 +154,8 @@ export function SelectField<T extends FieldValues>({
       <div className="relative">
         <select
           id={id}
+          // Start on the placeholder so no option is silently pre-selected; saved drafts still restore.
+          defaultValue=""
           {...register(name)}
           aria-invalid={error ? true : undefined}
           aria-required={required || undefined}
@@ -254,7 +256,8 @@ export function CheckboxGroupField<T extends FieldValues>({
 }
 
 /** DPDP-aligned consent checkbox shown on every form. */
-export function ConsentField<T extends FieldValues>({ name = "consent" as Path<T>, purpose }: { name?: Path<T>; purpose: string }) {
+/** Consent checkbox with the standard wording (Part 5). */
+export function ConsentField<T extends FieldValues>({ name = "consent" as Path<T> }: { name?: Path<T> }) {
   const id = useId();
   const { register } = useFormContext<T>();
   const error = useFieldError(name);
@@ -279,11 +282,11 @@ export function ConsentField<T extends FieldValues>({ name = "consent" as Path<T
           <Check className="size-3.5" strokeWidth={3} />
         </span>
         <span>
-          I consent to ASIF collecting and using the information in this form to {purpose}, as described in the{" "}
+          I agree that ASIF may contact me about this submission and I accept the{" "}
           <Link href="/privacy-policy" target="_blank" className="text-purple-deep font-medium underline underline-offset-2">
             Privacy Policy
           </Link>
-          . I can withdraw consent at any time.
+          .
           <span className="text-magenta-deep" aria-hidden="true">
             {" "}
             *

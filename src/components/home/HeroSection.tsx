@@ -1,10 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { siteConfig } from "@/config/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { HeroScenes } from "./HeroScenes";
-import { RotatingWord } from "./RotatingWord";
 
 const rise = (ms: number) => ({ animationDelay: `${ms}ms` });
 
@@ -19,7 +17,7 @@ function RevealLine({ children, delay }: { children: ReactNode; delay: number })
   );
 }
 
-/** Circular rotating text badge (frosted, for use over photography) linking to Submit Your Idea. */
+/** Circular rotating badge carrying the image overlay line (Part 3 H1), linking to Submit Your Idea. */
 function Badge() {
   return (
     <Link
@@ -31,8 +29,8 @@ function Badge() {
         <defs>
           <path id="badge-circle" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" />
         </defs>
-        <text className="fill-white font-semibold tracking-[0.18em] uppercase" style={{ fontSize: 8.4 }}>
-          <textPath href="#badge-circle">Ideas · People · Possibilities ·</textPath>
+        <text className="fill-white font-semibold tracking-[0.12em] uppercase" style={{ fontSize: 7.6 }}>
+          <textPath href="#badge-circle">Building • Testing • Creating • Innovating •</textPath>
         </text>
       </svg>
       <span className="bg-brand-button flex size-12 items-center justify-center rounded-full text-white shadow-[var(--shadow-glow)] transition duration-300 group-hover:rotate-45">
@@ -60,22 +58,26 @@ export function HeroSection() {
 
         <HeroScenes>
           <div className="max-w-3xl">
+            <p className="animate-rise font-display mb-5 text-sm font-semibold tracking-[0.2em] text-white/80 uppercase sm:text-base">
+              Big Ideas. Bold Minds. Real Impact.
+            </p>
             <h1
               id="hero-heading"
-              className="text-[3.1rem] leading-[0.92] font-extrabold tracking-[-0.045em] text-white sm:text-7xl lg:text-[clamp(4.5rem,min(7.4vw,13vh),8.5rem)]"
+              className="text-[2.7rem] leading-[0.95] font-extrabold tracking-[-0.045em] text-white sm:text-6xl lg:text-[clamp(4rem,min(6.4vw,11vh),7.25rem)]"
             >
-              <RevealLine delay={80}>Where Ideas</RevealLine>
+              <RevealLine delay={80}>Where Ideas Become</RevealLine>
               <RevealLine delay={200}>
-                Take <span className="text-brand">Flight.</span>
+                <span className="text-brand">Innovation.</span>
               </RevealLine>
             </h1>
 
             <div className="animate-rise" style={rise(420)}>
-              <p className="font-display mt-6 text-xl font-semibold text-white sm:text-2xl">Big Ideas. Bold Minds. Real Impact.</p>
+              <p className="font-display mt-6 max-w-2xl text-xl font-semibold text-white sm:text-2xl">
+                Transforming ideas into prototypes, startups, technologies and real-world impact.
+              </p>
               <p className="mt-3 max-w-xl text-lg leading-relaxed text-white/80">
-                The launchpad of the {siteConfig.parentOrganisation} for{" "}
-                <RotatingWord words={["students", "founders", "mentors", "partners"]} className="font-semibold text-white" /> ready to turn
-                ideas into ventures.
+                ANNAI Startup &amp; Innovation Foundation (ASIF) is the innovation, incubation, entrepreneurship, research and technology
+                development foundation of the Annai Group of Institutions.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <ButtonLink href="/submit-your-idea" size="lg" variant="white">

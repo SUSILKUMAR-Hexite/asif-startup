@@ -49,9 +49,6 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
 
   return (
     <>
-      {items.some((i) => i.isStock) && (
-        <p className="text-muted mb-5 text-sm">Representative photos. Images from ASIF events will be added here after each programme.</p>
-      )}
       <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>li]:mb-4">
         {items.map((item, i) => (
           <li key={i} className="break-inside-avoid">

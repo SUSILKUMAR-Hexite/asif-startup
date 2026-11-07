@@ -1,7 +1,7 @@
 import "server-only";
 
-import { programmes, events } from "@/content/programmes";
-import { startups, mentors, testimonials, partners, gallery, impactMetrics } from "@/content/community";
+import { programmes, programmeList, events } from "@/content/programmes";
+import { startups, mentors, testimonials, partners, gallery, innovationWall } from "@/content/community";
 import { resources } from "@/content/resources";
 import type { ProgrammeEvent, ResourceKind } from "@/content/types";
 
@@ -13,8 +13,8 @@ import type { ProgrammeEvent, ResourceKind } from "@/content/types";
  * functions with CMS queries — no page or component needs to change.
  */
 
-export const showSampleContent =
-  process.env.SHOW_SAMPLE_CONTENT != null ? process.env.SHOW_SAMPLE_CONTENT === "true" : process.env.NODE_ENV !== "production";
+/** Sample (layout-preview) entries are off everywhere unless SHOW_SAMPLE_CONTENT=true is set explicitly. */
+export const showSampleContent = process.env.SHOW_SAMPLE_CONTENT === "true";
 
 function visible<T extends { isSample?: boolean }>(items: T[]): T[] {
   return showSampleContent ? items : items.filter((i) => !i.isSample);
@@ -25,6 +25,8 @@ const todayISO = () => new Date().toISOString().slice(0, 10);
 /* Programmes & events */
 export const getProgrammes = () => programmes;
 export const getProgramme = (slug: string) => programmes.find((p) => p.slug === slug);
+/** Any of the eight programmes on the Programs page (with or without a subpage). */
+export const getProgrammeListing = (slug: string) => programmeList.find((p) => p.slug === slug);
 
 export const getEvents = () => visible(events).toSorted((a, b) => a.startDate.localeCompare(b.startDate));
 export const getEvent = (slug: string) => visible(events).find((e) => e.slug === slug);
@@ -54,5 +56,7 @@ export const getResource = (slug: string) => visible(resources).find((r) => r.sl
 /* Social proof — hidden until real entries exist */
 export const getTestimonials = () => visible(testimonials);
 export const getPartners = () => visible(partners);
-export const getGallery = () => visible(gallery);
-export const getImpactMetrics = () => impactMetrics.filter((m) => m.value != null);
+/** Real photos only (Part 1 #17): representative stock photos are not published. */
+export const getGallery = () => visible(gallery).filter((g) => !g.isStock);
+/** Only entries the team has confirmed (Part 1 #8); otherwise the wall shows "Ideas wanted". */
+export const getInnovationWall = () => innovationWall.filter((p) => p.confirmed);

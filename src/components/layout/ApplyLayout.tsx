@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CheckCircle2, Clock, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Clock, ShieldCheck, ArrowRight } from "lucide-react";
 import { applyNav } from "@/config/site";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { SectionLabel } from "@/components/ui/SectionHeading";
@@ -69,8 +69,13 @@ export function ApplyLayout({ label, title, intro, path, crumb, steps, time, chi
                 {applyNav
                   .filter((a) => a.href !== path)
                   .map((a) => (
-                    <Link key={a.href} href={a.href} className="text-purple-deep font-medium underline-offset-2 hover:underline">
-                      {a.label} →
+                    <Link
+                      key={a.href}
+                      href={a.href}
+                      className="text-purple-deep inline-flex items-center gap-1 font-medium underline-offset-2 hover:underline"
+                    >
+                      {a.label}
+                      <ArrowRight aria-hidden="true" className="size-3.5" />
                     </Link>
                   ))}
               </nav>

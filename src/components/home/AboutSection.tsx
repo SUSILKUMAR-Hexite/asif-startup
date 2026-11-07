@@ -33,7 +33,7 @@ export function AboutSection() {
             label="About ASIF"
             title={
               <>
-                More Than an Incubator. <Highlight>A Launchpad for Possibilities.</Highlight>
+                More Than an Incubator. <Highlight>An Innovation &amp; Entrepreneurship Ecosystem.</Highlight>
               </>
             }
           />
@@ -44,7 +44,7 @@ export function AboutSection() {
           </Reveal>
 
           <Stagger className="mt-10 grid gap-4 sm:grid-cols-2">
-            {vmvf.map((c) => (
+            {vmvf.slice(0, 2).map((c) => (
               <StaggerItem
                 key={c.key}
                 className="group border-line shadow-card hover:shadow-lift rounded-[var(--radius-card)] border bg-white p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1"
@@ -61,7 +61,7 @@ export function AboutSection() {
           </Stagger>
 
           <Reveal className="mt-10" delay={0.1}>
-            <ButtonLink href="/about#our-story" variant="navy">
+            <ButtonLink href="/about" variant="navy">
               Our Story
             </ButtonLink>
           </Reveal>

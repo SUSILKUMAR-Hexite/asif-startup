@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/submit-your-idea", 0.9, "monthly"],
     ["/apply-for-incubation", 0.9, "monthly"],
     ["/become-a-mentor", 0.7, "monthly"],
+    ["/partner-with-asif", 0.7, "monthly"],
     ["/privacy-policy", 0.2, "yearly"],
     ["/terms-of-use", 0.2, "yearly"],
   ];

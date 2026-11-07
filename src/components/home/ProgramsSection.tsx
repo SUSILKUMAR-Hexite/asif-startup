@@ -1,5 +1,6 @@
 import type { Programme, ProgrammeEvent } from "@/content/types";
 import { ProgramCard } from "@/components/content/cards";
+import { CalendarBanner } from "@/components/content/CalendarBanner";
 import { ButtonLink } from "@/components/ui/Button";
 import { Highlight, SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
@@ -16,7 +17,7 @@ export function ProgramsSection({ programmes, upcoming }: { programmes: Programm
               Learn. Build. Connect. <Highlight>Grow.</Highlight>
             </>
           }
-          intro="Hands-on formats designed for every stage — from your first hackathon to your first demo day."
+          intro="Hands-on formats for every stage, from your first idea challenge to your first demo day."
         />
         <Reveal className="shrink-0">
           <ButtonLink href="/programs" variant="outline">
@@ -24,7 +25,8 @@ export function ProgramsSection({ programmes, upcoming }: { programmes: Programm
           </ButtonLink>
         </Reveal>
       </div>
-      <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {upcoming.length === 0 && <CalendarBanner className="mt-10" />}
+      <Stagger className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {programmes.map((p) => (
           <StaggerItem key={p.slug}>
             <ProgramCard programme={p} nextEvent={upcoming.find((e) => e.type === p.slug)} />

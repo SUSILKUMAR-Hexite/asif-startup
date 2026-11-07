@@ -1,4 +1,4 @@
-import type { GalleryItem, ImpactMetric, Mentor, Partner, Startup, Testimonial } from "./types";
+import type { GalleryItem, InnovationProject, Mentor, Partner, Startup, Testimonial } from "./types";
 import { representativeGallery } from "./media";
 
 /**
@@ -88,6 +88,32 @@ export const mentors: Mentor[] = [
   },
 ];
 
+/**
+ * Student Innovation Wall (Website Copy v2.0, Part 3 H13; Part 1 #8).
+ * Card format: Project name | Problem | Solution | Technology | Stage (Idea, Validation, Prototype, Incubation, Startup).
+ * An entry is shown ONLY when `confirmed: true`: the team has agreed and the stage label is honest.
+ * Until at least one entry is confirmed, the wall shows the "Ideas wanted" placeholder.
+ * The two examples from the copy are not yet verified, so they stay unconfirmed.
+ */
+export const innovationWall: InnovationProject[] = [
+  {
+    confirmed: false,
+    name: "NalamPath",
+    problem: "",
+    solution: "Village Health Risk Mapper.",
+    technology: "",
+    stage: "Idea",
+  },
+  {
+    confirmed: false,
+    name: "Smart Energy Monitoring",
+    problem: "",
+    solution: "IoT-based energy monitoring solution.",
+    technology: "IoT",
+    stage: "Idea",
+  },
+];
+
 /** Real quotes only, with the person's consent. Section is hidden while empty. */
 export const testimonials: Testimonial[] = [];
 
@@ -99,14 +125,3 @@ export const partners: Partner[] = [];
  * "Representative photo" note). Replace with real ASIF event photos and captions.
  */
 export const gallery: GalleryItem[] = representativeGallery.map((image) => ({ image, caption: image.alt, isStock: true }));
-
-/**
- * Impact numbers (PDF "recommended additions"). Set real values when available.
- * The section is hidden until at least one value is non-null.
- */
-export const impactMetrics: ImpactMetric[] = [
-  { label: "Ideas received", value: null, suffix: "+" },
-  { label: "Startups incubated", value: null },
-  { label: "Mentors", value: null, suffix: "+" },
-  { label: "Events held", value: null, suffix: "+" },
-];
