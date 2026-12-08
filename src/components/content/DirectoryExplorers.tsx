@@ -6,6 +6,7 @@ import type { Mentor, Startup } from "@/content/types";
 import { mentorExpertiseOptions, sectorOptions, startupStageOptions } from "@/lib/forms/options";
 import { ButtonLink } from "@/components/ui/Button";
 import { EmptyState, IconTile } from "@/components/ui/primitives";
+import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
 import { MentorCard, StartupCard } from "./cards";
 import { FilterChips, ResultCount } from "./FilterChips";
 
@@ -88,20 +89,21 @@ export function MentorsExplorer({ mentors }: { mentors: Mentor[] }) {
         </div>
       </section>
       <section aria-labelledby="directory-heading" className="section-y container-site">
-        <div className="flex items-end justify-between gap-4">
+        <Reveal className="flex items-end justify-between gap-4">
           <h2 id="directory-heading" className="text-3xl">
             Mentor Directory
           </h2>
           <ResultCount count={visible.length} noun="mentor" />
-        </div>
+        </Reveal>
         {visible.length > 0 ? (
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          /* Re-keyed by filter so the cards fade up in sequence again whenever the expertise changes. */
+          <Stagger key={expertise} as="ul" stagger={0.07} className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {visible.map((m) => (
-              <li key={m.slug}>
+              <StaggerItem as="li" key={m.slug}>
                 <MentorCard mentor={m} />
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </Stagger>
         ) : (
           <EmptyState
             className="mt-8"
