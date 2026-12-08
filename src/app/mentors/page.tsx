@@ -57,6 +57,9 @@ export default function MentorsPage() {
         }
       />
 
+      {/* Mentor profiles appear only once real, confirmed mentors are added. */}
+      {mentors.length > 0 && <MentorsExplorer mentors={mentors} />}
+
       <section aria-label="Mentors and partners" className="section-y container-site">
         <div className="grid gap-6 lg:grid-cols-2">
           {blocks.map((b, i) => (
@@ -89,9 +92,6 @@ export default function MentorsPage() {
           ))}
         </div>
       </section>
-
-      {/* Mentor profiles appear only once real, confirmed mentors are added. */}
-      {mentors.length > 0 && <MentorsExplorer mentors={mentors} />}
     </>
   );
 }

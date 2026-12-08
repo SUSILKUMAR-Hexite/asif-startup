@@ -179,22 +179,33 @@ export function StartupCard({ startup }: { startup: Startup }) {
 }
 
 /* ── Mentor ──────────────────────────────────────────────── */
+/** Slower, softer hover than the other cards: gentle lift, glow, photo zoom and a gradient underline. */
+const mentorCardBase =
+  "group relative flex h-full flex-col items-center overflow-hidden rounded-[var(--radius-card)] border border-line bg-white p-6 text-center shadow-card transform-gpu will-change-transform transition-[transform,box-shadow,border-color] duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-2 hover:border-purple/20 hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+
 export function MentorCard({ mentor }: { mentor: Mentor }) {
   return (
-    <article className={clsx(cardBase, "items-center p-6 text-center")}>
+    <article className={mentorCardBase}>
+      {/* Soft brand glow that fades in behind the photo on hover. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-16 left-1/2 size-48 -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-purple)_14%,transparent),transparent)] opacity-0 transition-opacity duration-700 ease-[var(--ease-out-soft)] group-hover:opacity-100"
+      />
       {mentor.isSample && <SampleBadge className="absolute top-4 right-4" />}
-      <div className="ring-tint-lavender relative size-24 overflow-hidden rounded-full ring-4">
-        <PhotoSlot image={mentor.photo} compact sizes="96px" />
+      <div className="ring-tint-lavender group-hover:ring-purple/30 relative size-24 overflow-hidden rounded-full ring-4 transition-[box-shadow] duration-500 ease-[var(--ease-out-soft)]">
+        <div className="absolute inset-0 transform-gpu transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-110 motion-reduce:transition-none">
+          <PhotoSlot image={mentor.photo} compact sizes="96px" />
+        </div>
       </div>
-      <h3 className="mt-5 text-lg">{mentor.name}</h3>
-      <p className="text-body mt-1 text-sm">
+      <h3 className="group-hover:text-purple-deep relative mt-5 text-lg transition-colors duration-500">{mentor.name}</h3>
+      <p className="text-body relative mt-1 text-sm">
         {mentor.role}
         <span className="text-muted block">{mentor.organisation}</span>
       </p>
-      <ul className="mt-4 flex flex-wrap justify-center gap-1.5" aria-label="Expertise">
+      <ul className="relative mt-4 flex flex-wrap justify-center gap-1.5" aria-label="Expertise">
         {mentor.expertise.map((e) => (
           <li key={e}>
-            <Pill className="bg-canvas text-[0.7rem]">{e}</Pill>
+            <Pill className="bg-canvas group-hover:bg-tint-lavender text-[0.7rem] transition-colors duration-500">{e}</Pill>
           </li>
         ))}
       </ul>
@@ -203,13 +214,17 @@ export function MentorCard({ mentor }: { mentor: Mentor }) {
           href={mentor.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="border-line text-navy hover:border-navy/30 mt-5 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition"
+          className="border-line text-navy relative mt-5 inline-flex items-center gap-2 rounded-full border bg-white px-4 py-2 text-sm font-medium transition-[border-color,background-color,box-shadow,transform] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 hover:border-[#0a66c2]/40 hover:bg-[#0a66c2]/5 hover:shadow-card"
         >
           <SocialIcon name="linkedin" className="size-4 text-[#0a66c2]" />
           LinkedIn
           <span className="sr-only"> profile of {mentor.name}</span>
         </a>
       )}
+      <span
+        aria-hidden="true"
+        className="bg-brand absolute inset-x-0 bottom-0 h-1 origin-center scale-x-0 transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-x-100"
+      />
     </article>
   );
 }
